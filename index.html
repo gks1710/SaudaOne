@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaudaOne | Steel Trading ERP Software – From Excel to Excellence</title>
+    <meta name="description" content="SaudaOne is a specialised Steel Trading ERP and TMT Steel ERP Software for steel distributors, dealers, and suppliers. Manage steel orders, purchases, loading, payments, and brand-wise stock in one connected platform." />
+    <meta name="keywords" content="Steel Trading ERP, TMT Steel ERP Software, Steel Distributor Management Software, Steel Trading Management Software, Steel Order Management Software, Steel Purchase and Loading Management, Steel Stock Management Software, Business ERP for Steel Traders" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#060B16" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SaudaOne | Steel Trading ERP Software – From Excel to Excellence" />
+    <meta property="og:description" content="Move from scattered Excel spreadsheets and manual registers to SaudaOne. Manage Orders, Purchases, Loading, Payments, Brand Stock, and Business Reports in one platform." />
+    <meta property="og:site_name" content="SaudaOne" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SaudaOne | Steel Trading ERP Software – From Excel to Excellence" />
+    <meta name="twitter:description" content="The smarter way to manage your steel trading business. Built for TMT steel traders, distributors, dealers, and suppliers." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SaudaOne",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "SaudaOne is a specialised business management ERP for TMT steel traders, distributors, dealers, and suppliers. It connects Orders, Purchases, Loading, Payments, Brand Stock Tracking, Customer Portal, WhatsApp Reminders, and Business Reports in one organised platform.",
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "TMT Steel Traders, Steel Distributors, Steel Dealers, Steel Suppliers"
+        }
+      }
+    </script>
+
+    <style type="text/tailwindcss">
+      @theme {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --color-ink-950: #060B16;
+      --color-ink-900: #0B1324;
+      --color-ink-800: #121C33;
+      --color-ink-700: #1C2842;
+      --color-ink-600: #2A3956;
+      --color-brand-50: #EFF6FF;
+      --color-brand-100: #DBEAFE;
+      --color-brand-200: #BFDBFE;
+      --color-brand-300: #93C5FD;
+      --color-brand-400: #60A5FA;
+      --color-brand-500: #3B82F6;
+      --color-brand-600: #2563EB;
+      --color-brand-700: #1D4ED8;
+      --color-forge-50: #FFF7ED;
+      --color-forge-100: #FFEDD5;
+      --color-forge-400: #FB923C;
+      --color-forge-500: #F97316;
+      --color-forge-600: #EA580C;
+      --shadow-card: 0 1px 2px rgba(11,19,36,.05), 0 8px 24px -12px rgba(11,19,36,.12);
+      --shadow-lift: 0 24px 48px -16px rgba(11,19,36,.25);
+    }
+  </style>
+
+    <style>
+      html {
+        scroll-padding-top: 5rem;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #0B1324;
+        background: #fff;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      /* Backgrounds */
+      .hero-bg {
+        background:
+          radial-gradient(60% 50% at 80% 0%, rgba(37, 99, 235, .35) 0%, transparent 70%),
+          radial-gradient(40% 40% at 10% 20%, rgba(249, 115, 22, .16) 0%, transparent 70%),
+          #060B16;
+      }
+
+      .grid-lines {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, .045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, .045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 100%);
+        mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 100%);
+      }
+
+      .dot-light {
+        background-image: radial-gradient(rgba(11, 19, 36, .09) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+
+      .text-gradient {
+        background: linear-gradient(100deg, #FDBA74 0%, #F97316 45%, #FB923C 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity .6s ease-out, transform .6s ease-out;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      .reveal[data-delay="1"] {
+        transition-delay: .08s;
+      }
+
+      .reveal[data-delay="2"] {
+        transition-delay: .16s;
+      }
+
+      .reveal[data-delay="3"] {
+        transition-delay: .24s;
+      }
+
+      /* Animations */
+      @keyframes floaty {
+
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      .floaty {
+        animation: floaty 5s ease-in-out infinite;
+      }
+
+      .floaty-2 {
+        animation: floaty 6s ease-in-out infinite .8s;
+      }
+
+      @keyframes growY {
+        from {
+          transform: scaleY(0);
+        }
+
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      .bar-y {
+        transform-origin: bottom;
+        animation: growY .9s cubic-bezier(.2, .8, .2, 1) both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .fade-up {
+        animation: fadeUp .45s ease-out both;
+      }
+
+      @keyframes pulseDot {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, .55);
+        }
+
+        70% {
+          box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+        }
+
+        100% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        }
+      }
+
+      .pulse-dot {
+        animation: pulseDot 2s infinite;
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .marquee-track {
+        animation: marquee 32s linear infinite;
+        width: max-content;
+      }
+
+      .marquee:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Form fields */
+      .field {
+        width: 100%;
+        border-radius: .75rem;
+        border: 1px solid #CBD5E1;
+        background: #fff;
+        padding: .8rem 1rem;
+        font-size: .875rem;
+        color: #0B1324;
+        transition: border-color .15s, box-shadow .15s;
+      }
+
+      .field::placeholder {
+        color: #94A3B8;
+      }
+
+      .field:focus {
+        outline: none;
+        border-color: #2563EB;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, .14);
+      }
+
+      .field.invalid {
+        border-color: #EF4444;
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, .1);
+      }
+
+      /* FAQ */
+      .faq-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .3s ease;
+      }
+
+      .faq-body.open {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-body>div {
+        overflow: hidden;
+      }
+
+      /* Scroll progress */
+      #scroll-progress {
+        transform-origin: left;
+        transform: scaleX(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+
+        .floaty,
+        .floaty-2,
+        .bar-y,
+        .fade-up,
+        .marquee-track,
+        .pulse-dot {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="antialiased selection:bg-forge-100 selection:text-ink-900">
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-ink-900 focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+
+    <!-- ================= HEADER ================= -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+      <div id="scroll-progress" class="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-forge-500 to-brand-400"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-[72px]">
+          <a href="#home" class="flex items-center gap-2.5 group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400" aria-label="SaudaOne Home">
+            <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-forge-500 to-forge-600 text-white shadow-lg shadow-forge-500/30 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5h16" />
+                <path d="M4 19h16" />
+                <path d="M9 5v14" />
+                <path d="M15 5v14" />
+                <path d="M4 12h16" />
+              </svg>
+            </span>
+            <span class="flex flex-col leading-none">
+              <span class="font-display font-extrabold text-xl text-white">Sauda<span class="text-forge-400">One</span></span>
+              <span class="text-[10px] font-medium tracking-[.18em] uppercase text-slate-400 mt-1 hidden sm:inline">Steel Trading ERP</span>
+            </span>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+            <a href="#home" data-nav class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors">Home</a>
+            <a href="#features" data-nav class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors">Features</a>
+            <a href="#how-it-works" data-nav class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors">How It Works</a>
+            <a href="#industries" data-nav class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors">Industries</a>
+            <a href="#about" data-nav class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors">About</a>
+            <a href="#faq" data-nav class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors">FAQ</a>
+            <a href="#contact" data-nav class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors">Contact</a>
+          </nav>
+
+          <div class="hidden lg:flex items-center gap-2">
+            <a href="#erp-login" data-erp-login class="px-4 py-2.5 text-sm font-semibold text-white/90 hover:text-white rounded-lg hover:bg-white/10 transition-colors">Login</a>
+            <a href="#demo" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-xl shadow-lg shadow-forge-500/25 transition-all hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 focus-visible:ring-forge-400">Request a Demo</a>
+          </div>
+
+          <div class="flex lg:hidden items-center gap-2">
+            <a href="#demo" class="inline-flex items-center px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-lg transition-colors">Demo</a>
+            <button id="mobile-menu-toggle" type="button" class="inline-flex items-center justify-center p-2.5 rounded-lg text-slate-200 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+              <svg id="icon-menu-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden bg-ink-950/95 backdrop-blur-xl border-t border-white/10">
+        <nav class="px-4 pt-3 pb-5 space-y-1" aria-label="Mobile Navigation">
+          <a href="#home" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">Home</a>
+          <a href="#features" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">Features</a>
+          <a href="#how-it-works" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">How It Works</a>
+          <a href="#industries" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">Industries</a>
+          <a href="#about" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">About Us</a>
+          <a href="#faq" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">FAQ</a>
+          <a href="#contact" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">Contact</a>
+          <div class="pt-3 mt-3 border-t border-white/10 flex flex-col gap-2.5">
+            <a href="#erp-login" data-erp-login class="mobile-nav-link w-full text-center px-4 py-3 text-base font-semibold text-white bg-white/10 hover:bg-white/15 rounded-lg">Login to SaudaOne</a>
+            <a href="#demo" class="mobile-nav-link w-full text-center px-4 py-3 text-base font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-lg">Request a Demo</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- ================= HERO ================= -->
+      <section id="home" class="hero-bg relative overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24">
+        <div class="grid-lines absolute inset-0" aria-hidden="true"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl mx-auto text-center">
+            <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold tracking-wide mb-7 backdrop-blur">
+              <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot" aria-hidden="true"></span>
+              Built for steel traders &amp; distributors
+            </div>
+
+            <h1 class="reveal text-4xl sm:text-5xl lg:text-[4rem] font-extrabold text-white leading-[1.08]" data-delay="1">
+              Still managing your steel business in <span class="text-gradient">Excel?</span>
+            </h1>
+
+            <p class="reveal mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto" data-delay="2">
+              Move to SaudaOne and manage orders, purchases, loading, payments and stock from <span class="text-white font-semibold">one connected platform</span>.
+            </p>
+            <p class="reveal mt-3 text-base text-slate-400 leading-relaxed max-w-2xl mx-auto" data-delay="2">
+              Say goodbye to scattered spreadsheets, manual calculations and missed follow-ups. Get a clear view of your entire steel trading business.
+            </p>
+
+            <div class="reveal mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5" data-delay="3">
+              <a href="#demo" class="group inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-xl shadow-xl shadow-forge-500/30 transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 focus-visible:ring-forge-400">
+                Book a Free Demo
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#features" class="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl backdrop-blur transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z" />
+                </svg>
+                Explore Features
+              </a>
+            </div>
+
+            <ul class="reveal mt-9 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-slate-300" data-delay="3">
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>Complete business visibility</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>Less manual work</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>Better control over transactions</li>
+            </ul>
+          </div>
+
+          <!-- Hero product mock -->
+          <div class="reveal relative mt-14 sm:mt-16 max-w-6xl mx-auto" data-delay="2">
+            <div class="absolute -inset-x-6 -top-6 -bottom-2 bg-gradient-to-b from-brand-500/25 via-brand-600/10 to-transparent blur-3xl rounded-[3rem]" aria-hidden="true"></div>
+
+            <!-- floating chips -->
+            <div class="hidden lg:flex floaty absolute -left-10 top-[38%] z-20 items-center gap-3 bg-white rounded-2xl shadow-lift px-4 py-3 border border-slate-100">
+              <span class="w-9 h-9 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>
+              <div>
+                <p class="text-xs font-bold text-ink-900">Loading order created</p>
+                <p class="text-[11px] text-slate-500">Allocated against purchase</p>
+              </div>
+            </div>
+            <div class="hidden lg:flex floaty-2 absolute -right-8 bottom-16 z-20 items-center gap-3 bg-white rounded-2xl shadow-lift px-4 py-3 border border-slate-100">
+              <span class="w-9 h-9 rounded-xl bg-green-500 text-white flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 012.9 6.9c0 5.4-4.4 9.8-9.8 9.8z" />
+                </svg></span>
+              <div>
+                <p class="text-xs font-bold text-ink-900">WhatsApp reminder ready</p>
+                <p class="text-[11px] text-slate-500">Orders + payments combined</p>
+              </div>
+            </div>
+
+            <div class="relative rounded-2xl bg-white shadow-2xl ring-1 ring-white/10 overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-100 border-b border-slate-200">
+                <div class="flex items-center gap-1.5" aria-hidden="true"><span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-amber-400"></span><span class="w-3 h-3 rounded-full bg-green-400"></span></div>
+                <div class="flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-slate-200 text-xs text-slate-500 font-medium">
+                  <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                  </svg>
+                  SaudaOne ERP · Dashboard
+                </div>
+                <span class="text-[10px] font-semibold text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded hidden sm:inline">Sample data</span>
+              </div>
+
+              <div class="flex bg-slate-50">
+                <aside class="hidden md:flex flex-col w-48 shrink-0 bg-ink-900 text-slate-300 p-4 gap-1 text-sm">
+                  <p class="text-[10px] uppercase tracking-[.18em] text-slate-500 mb-2 px-2">Workspace</p>
+                  <span class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white/10 text-white font-medium"><span class="w-1.5 h-1.5 rounded-full bg-forge-400"></span>Dashboard</span>
+                  <span class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/5"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Orders</span>
+                  <span class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/5"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Purchases</span>
+                  <span class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/5"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Loading</span>
+                  <span class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/5"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Payments</span>
+                  <span class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/5"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Brand Stock</span>
+                  <span class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/5"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Reports</span>
+                </aside>
+
+                <div class="flex-1 min-w-0 p-4 sm:p-6">
+                  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="rounded-xl bg-white border border-slate-200 p-3.5 sm:p-4">
+                      <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Open Orders</p>
+                      <p class="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-ink-900"><span data-count="128">128</span></p>
+                      <p class="mt-1 text-[11px] font-medium text-brand-600">12 partially loaded</p>
+                    </div>
+                    <div class="rounded-xl bg-white border border-slate-200 p-3.5 sm:p-4">
+                      <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Pending Qty</p>
+                      <p class="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-ink-900"><span data-count="2480">2,480</span> <span class="text-sm font-bold text-slate-400">MT</span></p>
+                      <p class="mt-1 text-[11px] font-medium text-forge-600">Across 4 divisions</p>
+                    </div>
+                    <div class="rounded-xl bg-white border border-slate-200 p-3.5 sm:p-4">
+                      <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Payment Pending</p>
+                      <p class="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-ink-900">₹<span data-count="1.84" data-decimals="2">1.84</span> <span class="text-sm font-bold text-slate-400">Cr</span></p>
+                      <p class="mt-1 text-[11px] font-medium text-red-500">18 parties overdue</p>
+                    </div>
+                    <div class="rounded-xl bg-white border border-slate-200 p-3.5 sm:p-4">
+                      <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Brand Stock</p>
+                      <p class="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-ink-900"><span data-count="940">940</span> <span class="text-sm font-bold text-slate-400">MT</span></p>
+                      <p class="mt-1 text-[11px] font-medium text-green-600">Purchase − Sale</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="lg:col-span-3 rounded-xl bg-white border border-slate-200 p-4">
+                      <div class="flex items-center justify-between">
+                        <p class="text-sm font-bold text-ink-900">Business Comparison</p>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-500"><span class="flex items-center gap-1"><i class="w-2 h-2 rounded-sm bg-brand-600"></i>This FY</span><span class="flex items-center gap-1"><i class="w-2 h-2 rounded-sm bg-slate-300"></i>Last FY</span></div>
+                      </div>
+                      <div id="hero-chart" class="mt-4 h-36 sm:h-44 flex items-end gap-1.5 sm:gap-2.5"></div>
+                    </div>
+                    <div class="lg:col-span-2 rounded-xl bg-white border border-slate-200 p-4">
+                      <p class="text-sm font-bold text-ink-900">Division Pending</p>
+                      <div class="mt-4 space-y-3.5" id="hero-divisions"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-center text-xs text-slate-500">Illustrative interface preview with sample data. From Excel to Excellence.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audience marquee -->
+      <section class="bg-ink-950 border-y border-white/5 py-5 overflow-hidden marquee" aria-label="Who SaudaOne is built for">
+        <div class="marquee-track flex items-center gap-12 text-sm font-semibold text-slate-400 whitespace-nowrap" id="marquee-track"></div>
+      </section>
+
+      <!-- ================= EXCEL VS SAUDAONE ================= -->
+      <section id="excel-vs-saudaone" class="py-20 sm:py-24 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center reveal">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">From Excel to Excellence</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">Your business has grown. Your system should too.</h2>
+            <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">Stop managing your steel trading business across multiple Excel files, manual registers and WhatsApp conversations. Bring everything into one organised system.</p>
+          </div>
+
+          <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            <!-- Excel -->
+            <div class="reveal rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-9 flex flex-col relative overflow-hidden">
+              <div class="absolute inset-0 dot-light opacity-70" aria-hidden="true"></div>
+              <div class="relative">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>Manual &amp; disconnected</span>
+                <h3 class="mt-4 font-display text-2xl font-bold text-ink-900">Managing with Excel</h3>
+                <div class="mt-5 flex flex-wrap gap-2 text-[11px] font-medium text-slate-500" aria-hidden="true">
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 -rotate-2">orders_final_v7.xlsx</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 rotate-1">stock_NEW(2).xlsx</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 -rotate-1">payments_sep.xlsx</span>
+                  <span class="px-2.5 py-1 rounded-md bg-green-50 border border-green-200 text-green-700 rotate-2">WhatsApp: 214 unread</span>
+                </div>
+                <ul id="excel-list" class="mt-7 space-y-3.5 text-slate-700"></ul>
+              </div>
+            </div>
+
+            <!-- SaudaOne -->
+            <div class="reveal rounded-3xl bg-ink-900 text-white p-6 sm:p-9 flex flex-col relative overflow-hidden shadow-lift ring-1 ring-brand-500/30" data-delay="1">
+              <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-brand-600/30 blur-3xl" aria-hidden="true"></div>
+              <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-forge-500/15 blur-3xl" aria-hidden="true"></div>
+              <div class="relative">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-500/10 text-green-300 border border-green-400/25">
+                  <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>Connected steel ERP</span>
+                <h3 class="mt-4 font-display text-2xl font-bold">Managing with SaudaOne</h3>
+                <div class="mt-5 flex flex-wrap gap-2 text-[11px] font-semibold" aria-hidden="true">
+                  <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-slate-200">Orders</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-slate-200">Purchases</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-slate-200">Loading</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-slate-200">Payments</span>
+                  <span class="px-2.5 py-1 rounded-md bg-forge-500/20 border border-forge-400/30 text-forge-100">One platform</span>
+                </div>
+                <ul id="sauda-list" class="mt-7 space-y-3.5 text-slate-200"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 reveal rounded-2xl bg-gradient-to-r from-forge-50 via-white to-brand-50 border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <p class="text-lg font-semibold text-ink-900 text-center md:text-left">Don't let spreadsheets slow your business down. Move to a smarter way of working.</p>
+            <a href="#demo" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-ink-900 hover:bg-ink-700 rounded-xl shadow-sm transition-colors shrink-0 w-full md:w-auto">
+              See SaudaOne in Action
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROBLEMS ================= -->
+      <section id="problems" class="py-20 sm:py-24 lg:py-28 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center reveal">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">Real steel trading challenges</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">Everyday problems, solved.</h2>
+            <p class="mt-5 text-base sm:text-lg text-slate-600">Built around the practical realities of TMT steel traders, distributors, and multi-brand dealers.</p>
+          </div>
+          <div id="problems-grid" class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+        </div>
+      </section>
+
+      <!-- ================= FEATURES ================= -->
+      <section id="features" class="py-20 sm:py-24 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center reveal">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">Complete steel trading capabilities</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">Everything your steel business needs, in one platform.</h2>
+            <p class="mt-5 text-base sm:text-lg text-slate-600">Nine connected modules designed specifically for steel trading workflows. Pick a module to preview it.</p>
+          </div>
+
+          <div class="mt-14 reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 no-scrollbar lg:sticky lg:top-24" role="tablist" aria-label="SaudaOne Product Features" aria-orientation="vertical" id="feature-tabs"></div>
+
+            <div class="lg:col-span-8 rounded-3xl border border-slate-200 bg-white shadow-card overflow-hidden" id="feature-panel" role="tabpanel" aria-live="polite">
+              <div class="p-6 sm:p-8">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <span id="feature-category-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-forge-50 text-forge-600 border border-forge-100 mb-3">Core</span>
+                    <h3 id="feature-title" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">Order Management</h3>
+                    <p id="feature-desc" class="mt-2 text-slate-600 max-w-xl"></p>
+                  </div>
+                  <span id="feature-counter" class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">Module 1 of 9</span>
+                </div>
+                <ul id="feature-bullets" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm"></ul>
+              </div>
+              <div class="px-4 sm:px-6 pb-6 sm:pb-8">
+                <div class="rounded-2xl bg-ink-900 p-2 sm:p-3 ring-1 ring-ink-700">
+                  <div class="flex items-center justify-between px-2.5 py-2">
+                    <div class="flex items-center gap-1.5" aria-hidden="true"><span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span></div>
+                    <span id="feature-frame-url" class="text-[11px] font-medium text-slate-400 truncate px-2">SaudaOne — Order Management</span>
+                    <span class="text-[10px] font-semibold text-slate-400 bg-white/5 px-2 py-0.5 rounded">Sample data</span>
+                  </div>
+                  <div id="feature-mock" class="rounded-xl bg-white overflow-hidden min-h-[240px]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-16 pt-12 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-display text-xl font-bold text-ink-900">All 9 connected modules at a glance</h3>
+              <span class="text-xs font-medium text-slate-500 hidden sm:inline">Select a card to preview it above</span>
+            </div>
+            <div id="feature-overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section id="how-it-works" class="py-20 sm:py-24 lg:py-28 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center reveal">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">Simple structured workflow</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">How SaudaOne works</h2>
+            <p class="mt-5 text-base sm:text-lg text-slate-600">Four clear steps to move from scattered sheets to one organised platform.</p>
+          </div>
+          <div class="mt-14 lg:mt-16 relative">
+            <div class="hidden lg:block absolute top-9 left-[12.5%] right-[12.5%] h-px border-t-2 border-dashed border-slate-300" aria-hidden="true"></div>
+            <div id="steps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DASHBOARD PREVIEW ================= -->
+      <section id="dashboard-preview" class="py-20 sm:py-24 lg:py-28 bg-ink-900 relative overflow-hidden">
+        <div class="absolute inset-0 grid-lines opacity-60" aria-hidden="true"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[60rem] h-72 bg-brand-600/20 blur-3xl rounded-full" aria-hidden="true"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center reveal">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-400 mb-3">Executive visibility</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white leading-tight">Your entire business. One clear dashboard.</h2>
+            <p class="mt-5 text-base sm:text-lg text-slate-400">Switch between views to see how SaudaOne organises your critical metrics in one place.</p>
+          </div>
+
+          <div class="mt-10 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 no-scrollbar" role="tablist" aria-label="SaudaOne Dashboard Views" id="dashboard-tabs"></div>
+
+          <div class="mt-6 reveal max-w-5xl mx-auto rounded-3xl bg-white shadow-2xl overflow-hidden ring-1 ring-white/10" id="dashboard-panel" role="tabpanel" aria-live="polite">
+            <div class="p-6 sm:p-8 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="max-w-2xl">
+                <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-forge-500"></span>
+                  <h3 id="dash-title" class="font-display text-xl font-bold text-ink-900">Business Comparison</h3>
+                </div>
+                <p id="dash-description" class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 self-start md:self-center">Sample data · Illustrative</span>
+            </div>
+            <div id="dash-mock" class="p-5 sm:p-8 min-h-[320px]"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INDUSTRIES + ROLES ================= -->
+      <section id="industries" class="py-20 sm:py-24 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="reveal">
+            <div class="max-w-3xl mx-auto text-center">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">Who we serve</p>
+              <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">Built specifically for steel trading businesses.</h2>
+              <p class="mt-5 text-base sm:text-lg text-slate-600">Whether you supply local projects or run high-volume multi-plant trading, SaudaOne fits the way steel businesses operate.</p>
+            </div>
+            <div id="industries-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+          </div>
+
+          <div class="mt-20 pt-16 border-t border-slate-200">
+            <div class="max-w-3xl mx-auto text-center reveal">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-ink-900">Designed for your team and your customers</h3>
+              <p class="mt-4 text-base text-slate-600">SaudaOne supports owners, internal teams, and external parties in one connected ecosystem.</p>
+            </div>
+            <div id="roles-grid" class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT / WHY ================= -->
+      <section id="about" class="py-20 sm:py-24 lg:py-28 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5 reveal lg:sticky lg:top-28">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">About SaudaOne</p>
+              <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">Why choose SaudaOne?</h2>
+              <p class="mt-5 text-base text-slate-600 leading-relaxed">SaudaOne was created with one clear purpose: helping steel traders, distributors, dealers, and suppliers move <strong class="text-ink-900 font-semibold">From Excel to Excellence</strong>.</p>
+              <p class="mt-4 text-base text-slate-600 leading-relaxed">Generic tools and spreadsheets were never built for steel trading, where orders are partially loaded across multiple plants, purchases are allocated against specific brands, and pending balances need constant attention. SaudaOne brings Orders, Purchases, Loading, Payments, Stock, Customers, and Reports together.</p>
+              <figure class="mt-7 p-5 rounded-2xl bg-ink-900 text-white relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-forge-500/25 blur-2xl" aria-hidden="true"></div>
+                <blockquote class="relative font-display text-lg font-bold leading-snug">"The smarter way to manage your steel trading business."</blockquote>
+                <figcaption class="relative mt-2 text-xs text-slate-400">Focused on simplicity, control, visibility, and organised day-to-day execution.</figcaption>
+              </figure>
+            </div>
+            <div id="why-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CTA BANNER ================= -->
+      <section class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="reveal hero-bg rounded-[2rem] px-6 py-14 sm:px-14 sm:py-20 text-center shadow-lift relative overflow-hidden">
+            <div class="absolute inset-0 grid-lines" aria-hidden="true"></div>
+            <div class="relative max-w-3xl mx-auto">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-400 mb-4">From Excel to Excellence</p>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">Your next business upgrade starts here.</h2>
+              <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">Move beyond spreadsheets and manual registers. See how SaudaOne can bring your steel trading operations together.</p>
+              <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+                <a href="#demo" class="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-xl shadow-xl shadow-forge-500/30 transition-all hover:-translate-y-0.5">Book Your Free Demo</a>
+                <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 rounded-xl transition-colors">Talk to Our Team</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DEMO / CONTACT ================= -->
+      <section id="demo" class="py-20 sm:py-24 lg:py-28 bg-slate-50 border-y border-slate-200/80">
+        <div id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5 reveal">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">Schedule a walkthrough</p>
+              <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">Book a free SaudaOne demo</h2>
+              <p class="mt-5 text-base text-slate-600 leading-relaxed">See how SaudaOne handles real steel trading workflows, from order entry and vendor purchases to loading allocations, brand stock, and payment reminders.</p>
+
+              <div class="mt-8">
+                <h3 class="font-display text-sm font-bold uppercase tracking-wider text-ink-900">What to expect</h3>
+                <ol class="mt-4 space-y-4">
+                  <li class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-full bg-ink-900 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span><span class="text-sm text-slate-700 leading-relaxed pt-0.5">Live walkthrough of Orders, Purchases, Loading, Payments, and Brand Stock modules.</span></li>
+                  <li class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-full bg-ink-900 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span><span class="text-sm text-slate-700 leading-relaxed pt-0.5">Overview of the Customer Portal (UCode verification &amp; Order Requests) and WhatsApp Reminders.</span></li>
+                  <li class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-full bg-ink-900 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span><span class="text-sm text-slate-700 leading-relaxed pt-0.5">Discussion tailored to your current Excel or register workflow and team roles.</span></li>
+                </ol>
+              </div>
+
+              <div class="mt-8 rounded-2xl bg-white border border-slate-200 p-6 shadow-card">
+                <h3 class="font-display text-base font-bold text-ink-900">Direct contact</h3>
+                <div class="mt-4 space-y-4 text-sm">
+                  <div class="flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg></span>
+                    <div>
+                      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Business Email</p>
+                      <p class="font-medium text-ink-900 mt-0.5" data-config-email>[Configured Business Email]</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-forge-50 text-forge-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg></span>
+                    <div>
+                      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contact Number</p>
+                      <p class="font-medium text-ink-900 mt-0.5" data-config-phone>[Configured Contact Number]</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 reveal" data-delay="1">
+              <div class="bg-white rounded-3xl border border-slate-200 shadow-lift p-6 sm:p-9">
+                <h3 class="font-display text-2xl font-bold text-ink-900">Request your free demo</h3>
+                <p class="mt-1.5 text-sm text-slate-600">Fill in your details and our team will get in touch to schedule your walkthrough.</p>
+
+                <div id="demo-form-status" class="hidden mt-5 rounded-xl p-4 text-sm font-medium border" role="alert" aria-live="polite"></div>
+
+                <form id="demo-request-form" class="mt-6 space-y-5" novalidate>
+                  <div class="hidden" aria-hidden="true">
+                    <label for="website_url">Website URL</label>
+                    <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="full_name" class="block text-sm font-semibold text-ink-900 mb-1.5">Full Name <span class="text-red-600">*</span></label>
+                      <input type="text" id="full_name" name="full_name" required autocomplete="name" placeholder="Enter your full name" class="field" />
+                      <p class="mt-1 text-xs text-red-600 hidden" data-error-for="full_name"></p>
+                    </div>
+                    <div>
+                      <label for="business_name" class="block text-sm font-semibold text-ink-900 mb-1.5">Business Name <span class="text-red-600">*</span></label>
+                      <input type="text" id="business_name" name="business_name" required autocomplete="organization" placeholder="Your company or firm name" class="field" />
+                      <p class="mt-1 text-xs text-red-600 hidden" data-error-for="business_name"></p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="mobile_number" class="block text-sm font-semibold text-ink-900 mb-1.5">Mobile Number <span class="text-red-600">*</span></label>
+                      <input type="tel" id="mobile_number" name="mobile_number" required inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" class="field" />
+                      <p class="mt-1 text-xs text-red-600 hidden" data-error-for="mobile_number"></p>
+                    </div>
+                    <div>
+                      <label for="email_address" class="block text-sm font-semibold text-ink-900 mb-1.5">Email Address <span class="text-red-600">*</span></label>
+                      <input type="email" id="email_address" name="email_address" required autocomplete="email" placeholder="name@company.com" class="field" />
+                      <p class="mt-1 text-xs text-red-600 hidden" data-error-for="email_address"></p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="city" class="block text-sm font-semibold text-ink-900 mb-1.5">City <span class="text-red-600">*</span></label>
+                      <input type="text" id="city" name="city" required autocomplete="address-level2" placeholder="Enter your city" class="field" />
+                      <p class="mt-1 text-xs text-red-600 hidden" data-error-for="city"></p>
+                    </div>
+                    <div>
+                      <label for="business_type" class="block text-sm font-semibold text-ink-900 mb-1.5">Business Type <span class="text-red-600">*</span></label>
+                      <select id="business_type" name="business_type" required class="field">
+                        <option value="">Select business type</option>
+                        <option value="TMT Steel Trader">TMT Steel Trader</option>
+                        <option value="Steel Distributor">Steel Distributor</option>
+                        <option value="Steel Dealer">Steel Dealer</option>
+                        <option value="Steel Supplier">Steel Supplier</option>
+                        <option value="Multi-Brand Steel Business">Multi-Brand Steel Business</option>
+                        <option value="Other">Other</option>
+                      </select>
+                      <p class="mt-1 text-xs text-red-600 hidden" data-error-for="business_type"></p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="monthly_volume" class="block text-sm font-semibold text-ink-900 mb-1.5">Approximate Monthly Business Volume <span class="text-xs font-normal text-slate-500">(Optional)</span></label>
+                    <select id="monthly_volume" name="monthly_volume" class="field">
+                      <option value="">Select approximate volume (optional)</option>
+                      <option value="Under 100 MT / month">Under 100 MT / month</option>
+                      <option value="100 – 500 MT / month">100 – 500 MT / month</option>
+                      <option value="500 – 1,500 MT / month">500 – 1,500 MT / month</option>
+                      <option value="1,500 – 5,000 MT / month">1,500 – 5,000 MT / month</option>
+                      <option value="Above 5,000 MT / month">Above 5,000 MT / month</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="message" class="block text-sm font-semibold text-ink-900 mb-1.5">Message <span class="text-xs font-normal text-slate-500">(Optional)</span></label>
+                    <textarea id="message" name="message" rows="3" placeholder="Share any specific requirements or current challenges with Excel or registers..." class="field resize-y"></textarea>
+                  </div>
+
+                  <button type="submit" id="demo-submit-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 text-base font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-xl shadow-lg shadow-forge-500/25 transition-all hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-forge-500 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0">
+                    <span id="demo-submit-text">Request Free Demo</span>
+                    <svg id="demo-submit-spinner" class="hidden w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                  </button>
+                  <p class="text-xs text-slate-500 text-center flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                    </svg>
+                    Your information is used strictly to schedule your SaudaOne demonstration.
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section id="faq" class="py-20 sm:py-24 lg:py-28 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center reveal">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-3">Frequently asked questions</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink-900 leading-tight">Common questions about SaudaOne</h2>
+            <p class="mt-5 text-base text-slate-600">Clear answers about how SaudaOne supports your steel trading business.</p>
+          </div>
+          <div id="faq-accordion" class="mt-12 space-y-3 reveal"></div>
+          <div class="mt-10 text-center reveal">
+            <p class="text-sm text-slate-600">Still have questions?</p>
+            <a href="#contact" class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">Talk to our team <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-ink-950 text-slate-300 relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-forge-500/60 to-transparent" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4">
+            <a href="#home" class="inline-flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400">
+              <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-forge-500 to-forge-600 text-white">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 5h16" />
+                  <path d="M4 19h16" />
+                  <path d="M9 5v14" />
+                  <path d="M15 5v14" />
+                  <path d="M4 12h16" />
+                </svg>
+              </span>
+              <span class="font-display font-extrabold text-xl text-white">Sauda<span class="text-forge-400">One</span></span>
+            </a>
+            <p class="mt-4 text-sm font-semibold text-white">From Excel to Excellence.</p>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed max-w-sm">A specialised business management ERP for TMT steel traders, distributors, dealers, and suppliers. Orders, Purchases, Loading, Payments, Stock, and Reports in one connected platform.</p>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <a href="#erp-login" data-erp-login class="inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg transition-colors">Login</a>
+              <a href="#demo" class="inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-lg transition-colors">Request a Demo</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-white mb-4">Product</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#home" class="text-slate-400 hover:text-white transition-colors">Home</a></li>
+              <li><a href="#excel-vs-saudaone" class="text-slate-400 hover:text-white transition-colors">Excel vs SaudaOne</a></li>
+              <li><a href="#how-it-works" class="text-slate-400 hover:text-white transition-colors">How It Works</a></li>
+              <li><a href="#dashboard-preview" class="text-slate-400 hover:text-white transition-colors">Dashboard Preview</a></li>
+              <li><a href="#industries" class="text-slate-400 hover:text-white transition-colors">Industries</a></li>
+              <li><a href="#about" class="text-slate-400 hover:text-white transition-colors">About Us</a></li>
+	      <li><a href="subscription.html" class="text-slate-400 hover:text-white transition-colors">Subscriptions</a></li>
+              <li><a href="roi.html" class="text-slate-400 hover:text-white transition-colors">ROI</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-white mb-4">Features</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#features" data-jump-feature="0" class="text-slate-400 hover:text-white transition-colors">Order Management</a></li>
+              <li><a href="#features" data-jump-feature="1" class="text-slate-400 hover:text-white transition-colors">Purchase Management</a></li>
+              <li><a href="#features" data-jump-feature="2" class="text-slate-400 hover:text-white transition-colors">Loading Management</a></li>
+              <li><a href="#features" data-jump-feature="3" class="text-slate-400 hover:text-white transition-colors">Payment Management</a></li>
+              <li><a href="#features" data-jump-feature="4" class="text-slate-400 hover:text-white transition-colors">Brand Stock Management</a></li>
+              <li><a href="#features" data-jump-feature="6" class="text-slate-400 hover:text-white transition-colors">Business Reports</a></li>
+              <li><a href="#features" data-jump-feature="7" class="text-slate-400 hover:text-white transition-colors">Customer Portal</a></li>
+              <li><a href="#features" data-jump-feature="8" class="text-slate-400 hover:text-white transition-colors">WhatsApp Reminders</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-white mb-4">Contact</h3>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li><span class="block text-xs text-slate-500">Email</span><span class="text-slate-300" data-config-email>[Configured Business Email]</span></li>
+              <li><span class="block text-xs text-slate-500">Phone</span><span class="text-slate-300" data-config-phone>[Configured Contact Number]</span></li>
+              <li class="pt-1"><a href="#contact" class="text-forge-400 hover:text-white font-medium transition-colors">Contact Our Team &rarr;</a></li>
+            </ul>
+            <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+              <button type="button" data-open-modal="privacy" class="text-slate-400 hover:text-white transition-colors">Privacy Policy</button>
+              <button type="button" data-open-modal="terms" class="text-slate-400 hover:text-white transition-colors">Terms and Conditions</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p>&copy; <span id="copyright-year">2026</span> SaudaOne. All rights reserved.</p>
+          <p>Built for TMT Steel Traders, Distributors, Dealers &amp; Suppliers.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-ink-900 text-white shadow-lift border border-white/10 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-forge-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+    <!-- Modal -->
+    <div id="site-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+          <h3 id="modal-title" class="font-display text-lg font-bold text-ink-900">Modal Title</h3>
+          <button type="button" id="modal-close-btn" class="p-2 rounded-lg text-slate-500 hover:text-ink-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="p-6 text-sm text-slate-600 leading-relaxed overflow-y-auto space-y-3"></div>
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+          <button type="button" id="modal-ok-btn" class="px-5 py-2 text-sm font-semibold text-white bg-ink-900 hover:bg-ink-700 rounded-lg transition-colors">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* =====================================================================
+       SAUDAONE CONFIGURABLE SETTINGS
+       ===================================================================== */
+      const SAUDAONE_CONFIG = {
+        erpLoginUrl: '', // e.g. 'https://app.yourdomain.com/login'
+        contactEmailPlaceholder: '[Configured Business Email]',
+        contactPhonePlaceholder: '[Configured Contact Number]',
+        demoWebhookUrl: '', // optional POST endpoint for demo requests
+      };
+      /* ---------- Shared icon snippets ---------- */
+      const ICON_CHECK = '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+      const ICON_X = '<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+      const svgIcon = (d, cls = 'w-5 h-5') => `<svg class="${cls}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
+      /* ---------- CONTENT DATA ---------- */
+      const MARQUEE_ITEMS = ['TMT Steel Traders', 'Steel Distributors', 'Steel Dealers', 'Steel Suppliers', 'Multi-Brand Steel Businesses', 'Multi-Plant Purchasing', 'Vendor & Party Management'];
+      const EXCEL_POINTS = [
+        'Multiple spreadsheets for different business activities',
+        'Difficulty tracking pending orders',
+        'Manual stock calculations',
+        'Confusion between purchases and loading',
+        'Time-consuming payment follow-ups',
+        'Difficulty tracking vendor and party balances',
+        'Repeated data entry',
+        'No single view of business performance',
+        'Important information scattered across files and WhatsApp',
+      ];
+      const SAUDA_POINTS = [
+        'All transactions organised in one system',
+        'Clear pending Order visibility',
+        'Brand-wise stock tracking',
+        'Connected Purchase and Loading management',
+        'Payment tracking and outstanding visibility',
+        'Centralised Party and Vendor records',
+        'Customer order requests through a dedicated portal',
+        'Business reports and financial-year performance',
+        'Better visibility for owners and teams',
+      ];
+      const PROBLEMS = [{
+          icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01',
+          title: 'Orders are difficult to track',
+          problem: 'Business owners struggle to know which orders are open, partially loaded, or completed.',
+          solution: 'Track orders, quantities, loaded quantities and pending quantities in one place.'
+        },
+        {
+          icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+          title: 'Purchases and vendor records are scattered',
+          problem: 'Purchases from different plants and vendors become difficult to manage across separate files.',
+          solution: 'Manage purchases, vendors, brands and purchase quantities in one connected workflow.'
+        },
+        {
+          icon: 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4',
+          title: 'Loading is managed manually',
+          problem: 'Tracking which order is being loaded, from which vendor and against which purchase becomes confusing.',
+          solution: 'Manage Loading Orders, vendor assignments, purchase allocations and loading progress.'
+        },
+        {
+          icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+          title: 'Stock visibility is unclear',
+          problem: 'Manual calculations make it difficult to understand brand-wise and division-wise stock differences.',
+          solution: 'Get brand-wise stock visibility using purchase and sale/loading transaction information.'
+        },
+        {
+          icon: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
+          title: 'Payment follow-ups take time',
+          problem: 'Owners must repeatedly check manual records and contact parties for pending dues.',
+          solution: 'Track outstanding payments, pending amounts and ageing. Prepare reminders with WhatsApp sharing.'
+        },
+        {
+          icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+          title: 'Business performance is hard to understand',
+          problem: 'Information is scattered across different files, registers, and disconnected reports.',
+          solution: 'Access reports for orders, purchases, loading, pending quantities and financial performance.'
+        },
+      ];
+      /* Feature modules with sample (illustrative) data for the mock screens */
+      const FEATURE_MODULES = [{
+          title: 'Order Management',
+          category: 'Core Operations',
+          shortDesc: 'Track Open, Partially Loaded, and pending Orders across all parties.',
+          bullets: ['Create and manage business Orders', 'Track Open and Partially Loaded Orders', 'Monitor ordered, loaded and pending quantities', 'Manage Order details and statuses', 'Track party-wise business activity'],
+          cols: ['Order', 'Party', 'Ordered (MT)', 'Loaded', 'Pending', 'Status'],
+          rows: [
+            ['ORD-1042', 'Shree Constructions', '120', '80', '40', 'Partially Loaded'],
+            ['ORD-1043', 'Balaji Infra', '60', '0', '60', 'Open'],
+            ['ORD-1044', 'Om Sai Builders', '200', '200', '0', 'Completed'],
+            ['ORD-1045', 'Krishna Traders', '90', '30', '60', 'Partially Loaded']
+          ]
+        },
+        {
+          title: 'Purchase Management',
+          category: 'Procurement',
+          shortDesc: 'Manage plant & vendor purchases, brand associations, and pending quantities.',
+          bullets: ['Manage purchases from plants and vendors', 'Associate Brands with vendors', 'Track Purchase quantities and loading allocations', 'Monitor pending Purchase quantities', 'Maintain Purchase status visibility'],
+          cols: ['Purchase', 'Vendor / Plant', 'Brand', 'Qty (MT)', 'Allocated', 'Pending'],
+          rows: [
+            ['PUR-0311', 'Vendor A', 'Brand X', '300', '220', '80 Pending'],
+            ['PUR-0312', 'Vendor B', 'Brand Y', '150', '150', '0 Completed'],
+            ['PUR-0313', 'Plant C', 'Brand X', '500', '120', '380 Pending'],
+            ['PUR-0314', 'Vendor D', 'Brand Z', '80', '0', '80 Open']
+          ]
+        },
+        {
+          title: 'Loading Management',
+          category: 'Dispatch & Logistics',
+          shortDesc: 'Create Loading Orders, assign vendors/plants, and allocate Purchases.',
+          bullets: ['Create Loading Orders from existing Orders', 'Assign vendors/plants', 'Allocate Purchases', 'Track loading progress and quantities', 'Monitor dispatch and delivery statuses'],
+          cols: ['Loading', 'Order', 'Vendor / Plant', 'Purchase', 'Qty (MT)', 'Status'],
+          rows: [
+            ['LD-2201', 'ORD-1042', 'Vendor A', 'PUR-0311', '40', 'Loaded'],
+            ['LD-2202', 'ORD-1045', 'Plant C', 'PUR-0313', '30', 'Loading'],
+            ['LD-2203', 'ORD-1043', 'Vendor B', 'PUR-0312', '60', 'Pending'],
+            ['LD-2204', 'ORD-1044', 'Vendor A', 'PUR-0311', '100', 'Delivered']
+          ]
+        },
+        {
+          title: 'Payment Management',
+          category: 'Finance & Collections',
+          shortDesc: 'Record payments, track partial payments, pending balances, and reminders.',
+          bullets: ['Record and manage Payments', 'Track outstanding amounts', 'Monitor partial payments', 'View payment history and pending balances', 'Generate payment reminders'],
+          cols: ['Party', 'Billed (₹)', 'Received (₹)', 'Outstanding (₹)', 'Ageing', 'Status'],
+          rows: [
+            ['Shree Constructions', '8,40,000', '5,00,000', '3,40,000', '18 days', 'Partial'],
+            ['Balaji Infra', '4,20,000', '0', '4,20,000', '42 days', 'Pending'],
+            ['Om Sai Builders', '12,00,000', '12,00,000', '0', '—', 'Paid'],
+            ['Krishna Traders', '3,10,000', '1,10,000', '2,00,000', '7 days', 'Partial']
+          ]
+        },
+        {
+          title: 'Brand Stock Management',
+          category: 'Inventory Visibility',
+          shortDesc: 'Monitor brand-wise stock by comparing Purchase and Sale quantities.',
+          bullets: ['Monitor brand-wise stock', 'Compare Purchase and Sale quantities', 'View stock differences', 'Filter by Division', 'Understand stock position from transaction data'],
+          cols: ['Brand', 'Division', 'Purchase (MT)', 'Sale (MT)', 'Stock (MT)'],
+          rows: [
+            ['Brand X', 'TMT Fe500D', '800', '620', '180'],
+            ['Brand Y', 'TMT Fe550D', '450', '430', '20'],
+            ['Brand Z', 'Structural', '300', '120', '180'],
+            ['Brand W', 'TMT Fe500D', '600', '410', '190']
+          ]
+        },
+        {
+          title: 'Party and Vendor Management',
+          category: 'Master Records',
+          shortDesc: 'Centralised Party and Vendor records with brand-vendor relationships.',
+          bullets: ['Maintain centralised Party and Vendor records', 'Manage brand-vendor relationships', 'Track business transactions', 'View party-wise pending business information'],
+          cols: ['Name', 'Type', 'Linked Brands', 'Pending Orders', 'Outstanding'],
+          rows: [
+            ['Shree Constructions', 'Party', '—', '2', 'Open'],
+            ['Vendor A', 'Vendor', 'Brand X, Brand W', '—', 'Active'],
+            ['Balaji Infra', 'Party', '—', '1', 'Open'],
+            ['Plant C', 'Vendor', 'Brand X', '—', 'Active']
+          ]
+        },
+        {
+          title: 'Business Reports',
+          category: 'Reporting & Analytics',
+          shortDesc: 'Pending reports across orders, purchases, vendors, payments, and divisions.',
+          bullets: ['Order Pending', 'Purchase Pending', 'Vendor Pending', 'Payment Pending', 'Division Pending', 'Business Performance Report', 'Financial-year-wise monthly performance'],
+          cols: ['Report', 'Scope', 'Period', 'Status'],
+          rows: [
+            ['Order Pending', 'All parties', 'Current', 'Ready'],
+            ['Purchase Pending', 'All vendors', 'Current', 'Ready'],
+            ['Payment Pending', 'Party-wise', 'Current', 'Ready'],
+            ['Business Performance', 'Monthly', 'Financial year', 'Ready']
+          ]
+        },
+        {
+          title: 'Customer Portal',
+          category: 'Party Self-Service',
+          shortDesc: 'Verified party access to pending reports and online Order Requests.',
+          bullets: ['Give customers access to their business reports', 'Verify customers through UCode and registered mobile number', 'Allow customers to submit Order Requests', 'Let authorised internal users approve and convert requests into Orders'],
+          cols: ['Request', 'Party (UCode)', 'Item', 'Qty (MT)', 'Status'],
+          rows: [
+            ['REQ-501', 'Balaji Infra (UC-1021)', 'TMT Fe500D', '40', 'Awaiting Approval'],
+            ['REQ-502', 'Krishna Traders (UC-1087)', 'TMT Fe550D', '25', 'Converted to Order'],
+            ['REQ-503', 'Shree Constructions (UC-1004)', 'TMT Fe500D', '60', 'Awaiting Approval']
+          ]
+        },
+        {
+          title: 'WhatsApp Reminders',
+          category: 'Communication',
+          shortDesc: 'Prepare combined pending Order and Payment reminders for WhatsApp.',
+          bullets: ['Prepare combined pending Order reminders', 'Prepare combined Payment reminders', 'Include UCode and customer portal links', 'Copy messages or open WhatsApp with a prepared message'],
+          type: 'chat'
+        },
+      ];
+      const DASHBOARD_VIEWS = [{
+          name: 'Business Comparison',
+          description: 'View clear business comparison data across periods so owners can evaluate trading momentum without manually merging spreadsheets.'
+        },
+        {
+          name: 'Division Pending',
+          description: 'Track pending quantities organised by division to identify which business divisions need loading or follow-up attention.'
+        },
+        {
+          name: 'Payment Pending',
+          description: 'See outstanding payment balances across parties in one place so collections stay organised and follow-ups are timely.'
+        },
+        {
+          name: 'Brand Stock Ledger',
+          description: 'Review brand-wise stock positions derived directly from purchase and sale/loading transactions across your trading divisions.'
+        },
+        {
+          name: 'Recent Activity',
+          description: 'Stay informed on the latest Orders, Purchases, Loading updates, and Payments recorded by your team.'
+        },
+        {
+          name: 'Ageing Details',
+          description: 'Understand how long outstanding payments have been pending so you can prioritise party reminders accurately.'
+        },
+      ];
+      const STEPS = [{
+          t: 'Set up your business',
+          d: 'Organise your Parties, Vendors and Brands.'
+        },
+        {
+          t: 'Manage your transactions',
+          d: 'Create Orders and Purchases and manage Loading.'
+        },
+        {
+          t: 'Track your business',
+          d: 'Monitor payments, pending quantities and brand-wise stock.'
+        },
+        {
+          t: 'Make better decisions',
+          d: 'Use reports and dashboards to understand business performance.'
+        },
+      ];
+      const INDUSTRIES = ['TMT Steel Traders', 'Steel Distributors', 'Steel Dealers', 'Steel Suppliers', 'Multi-Brand Steel Businesses', 'Businesses Purchasing from Multiple Plants & Vendors'];
+      const ROLES = [{
+          title: 'For Business Owners',
+          sub: 'Complete clarity over operations and cash flow.',
+          tone: 'bg-ink-900 text-white',
+          dot: 'bg-forge-500',
+          icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+          points: ['Better visibility into business activity', 'Understand pending orders and payments', 'Monitor purchases, loading and stock', 'Access business performance reports']
+        },
+        {
+          title: 'For Employees',
+          sub: 'Structured workflows with clear permissions.',
+          tone: 'bg-brand-600 text-white',
+          dot: 'bg-brand-600',
+          icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+          points: ['Organised transaction workflows', 'Role-based permissions', 'Less manual record keeping', 'Clear responsibility and activity tracking']
+        },
+        {
+          title: 'For Customers / Parties',
+          sub: 'Transparent self-service and faster communication.',
+          tone: 'bg-green-600 text-white',
+          dot: 'bg-green-600',
+          icon: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9',
+          points: ['Access their pending Order information', 'View payment pending information', 'Submit new Order Requests', 'Receive organised business communication']
+        },
+      ];
+      const WHY_POINTS = [
+        ['Designed around steel trading workflows', 'Built specifically for TMT steel orders, vendor purchases, and loading allocations.'],
+        ['One connected business platform', 'Keep orders, purchases, loading, stock, and payments linked in a single place.'],
+        ['Better visibility into transactions', 'Know exact open, loaded, and pending quantities across parties and vendors.'],
+        ['Reduced dependence on spreadsheets', 'Move away from fragmented files, duplicate entries, and manual registers.'],
+        ['Role-based access and permissions', 'Control what each team member can view, create, approve, or manage.'],
+        ['Customer-facing Order Request portal', 'Let verified parties check pending reports and submit Order Requests online.'],
+        ['Mobile-friendly experience', 'Review business status, pending orders, and payments comfortably on mobile.'],
+        ['Business reports and financial visibility', 'Access pending reports and financial-year-wise monthly performance anytime.'],
+      ];
+      const FAQ_ITEMS = [{
+          q: 'What is SaudaOne?',
+          a: 'SaudaOne is a specialised business management ERP built for TMT steel traders, distributors, dealers, and suppliers. It brings Orders, Purchases, Loading, Payments, Brand Stock Tracking, Customer Management, and Business Reports together in one connected platform.'
+        },
+        {
+          q: 'Who should use SaudaOne?',
+          a: 'SaudaOne is designed for TMT steel traders, steel distributors, steel dealers, steel suppliers, multi-brand steel businesses, and firms purchasing from multiple plants and vendors while managing multiple parties and outstanding payments.'
+        },
+        {
+          q: 'Can SaudaOne replace our Excel records?',
+          a: 'Yes. SaudaOne is built to replace scattered Excel spreadsheets, manual registers, and disconnected WhatsApp tracking by organising your orders, purchases, loading, payments, stock, and business reports in one structured system.'
+        },
+        {
+          q: 'Can I manage Orders and Purchases together?',
+          a: 'Yes. SaudaOne manages both customer Orders and vendor/plant Purchases in one connected workflow, allowing you to link purchases to loading allocations and monitor pending quantities on both sides.'
+        },
+        {
+          q: 'Can I track Loading and pending quantities?',
+          a: 'Yes. You can create Loading Orders from existing Orders, assign vendors or plants, allocate Purchases, track loading progress, and clearly see ordered, loaded, and pending quantities.'
+        },
+        {
+          q: 'Can I manage multiple Brands and Vendors?',
+          a: 'Yes. SaudaOne maintains centralised Party and Vendor records, lets you associate Brands with specific vendors, and provides brand-wise stock visibility across divisions.'
+        },
+        {
+          q: 'Can I track Party outstanding payments?',
+          a: 'Yes. You can record full or partial payments, view payment history, monitor pending balances and ageing details, and prepare combined payment reminders with WhatsApp sharing.'
+        },
+        {
+          q: 'Can my customers submit Orders online?',
+          a: 'Yes. Through the SaudaOne Customer Portal, verified parties (using their UCode and registered mobile number) can view their business reports and submit Order Requests, which authorised internal users can approve and convert into Orders.'
+        },
+        {
+          q: 'Can I control what my employees can access?',
+          a: 'Yes. SaudaOne includes role-based access and permissions so business owners can control what each employee can view, create, or approve while maintaining clear responsibility and activity tracking.'
+        },
+        {
+          q: 'Can I use SaudaOne on my mobile?',
+          a: 'Yes. SaudaOne provides a mobile-friendly web experience so business owners and team members can review pending orders, payments, stock positions, and reports from their phones.'
+        },
+        {
+          q: 'How can I get a product demonstration?',
+          a: 'Fill out the "Request Your Free Demo" form on this page with your business details. Our team will contact you to schedule a live walkthrough of SaudaOne.'
+        },
+        {
+          q: 'How do I get started?',
+          a: 'Start by booking a free demo so we can understand your steel trading workflow. Once you are ready, you can set up your Parties, Vendors, and Brands and begin managing your transactions in SaudaOne.'
+        },
+      ];
+      /* ---------- Helpers ---------- */
+      const $ = (id) => document.getElementById(id);
+
+      function statusChip(text) {
+        const t = String(text).toLowerCase();
+        let cls = 'bg-slate-100 text-slate-700';
+        if (/partial/.test(t)) cls = 'bg-amber-100 text-amber-800';
+        else if (/complete|loaded|paid|converted|delivered|ready|active/.test(t)) cls = 'bg-green-100 text-green-800';
+        else if (/open|loading/.test(t)) cls = 'bg-blue-100 text-blue-800';
+        else if (/pending|awaiting/.test(t)) cls = 'bg-orange-100 text-orange-800';
+        return `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${cls}">${text}</span>`;
+      }
+      const isStatusCol = (name) => /status|pending$|^outstanding$/i.test(name) && !/\(/.test(name) || name === 'Pending' && false;
+      /* Animate widths/heights after paint */
+      function animateBars(root) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          root.querySelectorAll('[data-w]').forEach((el) => {
+            el.style.width = el.dataset.w + '%';
+          });
+        }));
+      }
+      /* ---------- Render: static sections ---------- */
+      function renderStatic() {
+        $('marquee-track').innerHTML = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((t) =>
+          `<span class="flex items-center gap-12"><span>${t}</span><span class="w-1.5 h-1.5 rounded-full bg-forge-500" aria-hidden="true"></span></span>`).join('');
+        $('excel-list').innerHTML = EXCEL_POINTS.map((t) =>
+          `<li class="flex items-start gap-3 text-sm sm:text-base"><span class="mt-0.5 w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">${ICON_X}</span><span>${t}</span></li>`).join('');
+        $('sauda-list').innerHTML = SAUDA_POINTS.map((t) =>
+          `<li class="flex items-start gap-3 text-sm sm:text-base font-medium"><span class="mt-0.5 w-5 h-5 rounded-full bg-green-500/20 text-green-300 flex items-center justify-center shrink-0">${ICON_CHECK}</span><span>${t}</span></li>`).join('');
+        $('problems-grid').innerHTML = PROBLEMS.map((p, i) => `
+        <article class="reveal group bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-card hover:shadow-lift hover:-translate-y-1 hover:border-forge-400/50 transition-all duration-300 flex flex-col" data-delay="${i % 3}">
+          <div class="w-12 h-12 rounded-xl bg-ink-900 text-forge-400 flex items-center justify-center mb-5 group-hover:bg-forge-500 group-hover:text-white transition-colors">${svgIcon(p.icon)}</div>
+          <h3 class="font-display text-lg font-bold text-ink-900">${p.title}</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">${p.problem}</p>
+          <div class="mt-auto pt-5">
+            <div class="rounded-xl bg-green-50 border border-green-100 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-green-700 mb-1 flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-green-600 text-white flex items-center justify-center"><svg class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>SaudaOne solution</p>
+              <p class="text-sm font-medium text-ink-900 leading-relaxed">${p.solution}</p>
+            </div>
+          </div>
+        </article>`).join('');
+        $('steps-grid').innerHTML = STEPS.map((s, i) => `
+        <div class="reveal bg-white rounded-2xl border border-slate-200 p-6 shadow-card relative flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300" data-delay="${i}">
+          <span class="w-[72px] h-[72px] -mt-12 mb-5 rounded-2xl bg-ink-900 text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-lift ring-4 ring-slate-50 relative">
+            <span class="text-gradient">${i + 1}</span></span>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step 0${i + 1}</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-ink-900">${s.t}</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">${s.d}</p>
+        </div>`).join('');
+        $('steps-grid').classList.add('pt-10');
+        $('industries-grid').innerHTML = INDUSTRIES.map((t) => `
+        <div class="flex items-center gap-3 bg-slate-50 rounded-xl border border-slate-200 px-4 py-4 hover:bg-white hover:border-forge-400/60 hover:shadow-card transition-all">
+          <span class="w-9 h-9 rounded-lg bg-forge-50 text-forge-600 flex items-center justify-center shrink-0">${ICON_CHECK}</span>
+          <span class="text-sm font-semibold text-ink-900">${t}</span>
+        </div>`).join('');
+        $('roles-grid').innerHTML = ROLES.map((r, i) => `
+        <div class="reveal bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-card flex flex-col hover:shadow-lift transition-shadow" data-delay="${i}">
+          <div class="w-12 h-12 rounded-xl ${r.tone} flex items-center justify-center mb-5">${svgIcon(r.icon)}</div>
+          <h4 class="font-display text-xl font-bold text-ink-900">${r.title}</h4>
+          <p class="mt-1.5 text-sm text-slate-500">${r.sub}</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            ${r.points.map((p) => `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full ${r.dot} shrink-0"></span><span>${p}</span></li>`).join('')}
+          </ul>
+        </div>`).join('');
+        $('why-grid').innerHTML = WHY_POINTS.map(([t, d], i) => `
+        <div class="reveal p-5 rounded-2xl border border-slate-200 bg-white shadow-card hover:border-forge-400/60 hover:-translate-y-0.5 transition-all" data-delay="${i % 2}">
+          <div class="flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-xl bg-ink-900 text-forge-400 font-display font-bold text-sm flex items-center justify-center shrink-0">${String(i + 1).padStart(2, '0')}</span>
+            <div><h3 class="font-display text-base font-bold text-ink-900 leading-snug">${t}</h3><p class="mt-1.5 text-sm text-slate-600 leading-relaxed">${d}</p></div>
+          </div>
+        </div>`).join('');
+        // Hero chart + divisions
+        const hero = [
+          [45, 38],
+          [52, 44],
+          [48, 50],
+          [64, 52],
+          [58, 56],
+          [72, 60],
+          [80, 63],
+          [76, 70],
+          [88, 72],
+          [84, 78],
+          [95, 80],
+          [100, 84]
+        ];
+        $('hero-chart').innerHTML = hero.map(([a, b], i) => `
+        <div class="flex-1 h-full flex items-end gap-0.5 sm:gap-1">
+          <div class="bar-y flex-1 rounded-t bg-brand-600" style="height:${a}%;animation-delay:${i * 60}ms"></div>
+          <div class="bar-y flex-1 rounded-t bg-slate-300" style="height:${b}%;animation-delay:${i * 60 + 40}ms"></div>
+        </div>`).join('');
+        const divs = [
+          ['TMT Fe500D', 82, '1,020 MT'],
+          ['TMT Fe550D', 58, '720 MT'],
+          ['Structural', 36, '450 MT'],
+          ['Others', 22, '290 MT']
+        ];
+        $('hero-divisions').innerHTML = divs.map(([n, w, v]) => `
+        <div><div class="flex justify-between text-xs mb-1.5"><span class="font-semibold text-slate-700">${n}</span><span class="text-slate-500">${v}</span></div>
+        <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-forge-500 to-forge-400 transition-[width] duration-1000 ease-out" style="width:0" data-w="${w}"></div></div></div>`).join('');
+      }
+      /* ---------- Count-up animation ---------- */
+      function initCounters() {
+        const els = document.querySelectorAll('[data-count]');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const run = (el) => {
+          const end = parseFloat(el.dataset.count);
+          const dec = parseInt(el.dataset.decimals || '0', 10);
+          if (reduce) return;
+          const dur = 1400,
+            start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (end * eased).toLocaleString('en-IN', {
+              minimumFractionDigits: dec,
+              maximumFractionDigits: dec
+            });
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        setTimeout(() => {
+          // hero loads in view; animate shortly after reveal
+          els.forEach(run);
+          const bars = $('hero-divisions');
+          if (bars) animateBars(bars);
+        }, 700);
+      }
+      /* ---------- Feature explorer ---------- */
+      function renderFeatureMock(mod) {
+        if (mod.type === 'chat') {
+          return `
+          <div class="bg-[#ECE5DD] p-4 sm:p-6 fade-up">
+            <div class="max-w-md ml-auto bg-[#DCF8C6] rounded-2xl rounded-tr-sm p-4 shadow-sm text-[13px] text-slate-800 leading-relaxed">
+              <p class="font-semibold">Namaste Balaji Infra 🙏</p>
+              <p class="mt-2 font-semibold">Pending Orders</p>
+              <p>• ORD-1043 — TMT Fe500D — 60 MT pending</p>
+              <p class="mt-2 font-semibold">Payment Pending</p>
+              <p>• Outstanding: ₹4,20,000 (42 days)</p>
+              <p class="mt-2">Your UCode: <b>UC-1021</b></p>
+              <p>View reports &amp; place order requests on the customer portal.</p>
+              <p class="text-[10px] text-slate-500 text-right mt-2">10:42 ✓✓</p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 justify-end">
+              <span class="px-3 py-1.5 rounded-lg bg-white text-xs font-semibold text-slate-700 shadow-sm">Copy message</span>
+              <span class="px-3 py-1.5 rounded-lg bg-green-600 text-xs font-semibold text-white shadow-sm">Open WhatsApp</span>
+            </div>
+          </div>`;
+        }
+        const statusIdx = mod.cols.map((c) => /status/i.test(c) || c === 'Pending' || /^Outstanding$/.test(c));
+        const lastIsStatus = /status/i.test(mod.cols[mod.cols.length - 1]);
+        return `
+        <div class="overflow-x-auto fade-up">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead><tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+              ${mod.cols.map((c) => `<th class="px-3 sm:px-4 py-3 font-semibold whitespace-nowrap">${c}</th>`).join('')}
+            </tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              ${mod.rows.map((r) => `<tr class="hover:bg-slate-50/70">
+                ${r.map((cell, ci) => {
+                  const last = ci === r.length - 1;
+                  const content = (last && (lastIsStatus || /pending|open|completed|ready|active/i.test(cell))) ? statusChip(cell) : cell;
+                  return `<td class="px-3 sm:px-4 py-3 whitespace-nowrap ${ci === 0 ? 'font-semibold text-ink-900' : 'text-slate-600'}">${content}</td>`;
+                }).join('')}
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      }
+
+      function initFeatureExplorer() {
+        const tabs = $('feature-tabs');
+        const grid = $('feature-overview-grid');
+        let active = 0;
+        const render = (i, fromUser = true) => {
+          active = i;
+          const mod = FEATURE_MODULES[i];
+          tabs.querySelectorAll('button[role="tab"]').forEach((b, idx) => {
+            const on = idx === i;
+            b.setAttribute('aria-selected', String(on));
+            b.tabIndex = on ? 0 : -1;
+            b.className = 'shrink-0 lg:w-full text-left px-4 py-3 rounded-xl text-sm transition-all duration-200 flex items-center gap-3 border focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-500 ' +
+              (on ? 'bg-ink-900 border-ink-900 text-white font-semibold shadow-lift' : 'bg-white border-slate-200 text-slate-700 font-medium hover:border-slate-300 hover:bg-slate-50');
+            const num = b.querySelector('.tab-num');
+            if (num) num.className = 'tab-num w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0 ' + (on ? 'bg-forge-500 text-white' : 'bg-slate-100 text-slate-500');
+            if (on && fromUser && window.innerWidth < 1024) b.scrollIntoView({
+              inline: 'center',
+              block: 'nearest',
+              behavior: 'smooth'
+            });
+          });
+          grid.querySelectorAll('button[data-overview-idx]').forEach((c, idx) => {
+            const on = idx === i;
+            c.classList.toggle('border-forge-500', on);
+            c.classList.toggle('ring-2', on);
+            c.classList.toggle('ring-forge-500/20', on);
+            c.classList.toggle('border-slate-200', !on);
+          });
+          $('feature-category-badge').textContent = mod.category;
+          $('feature-title').textContent = mod.title;
+          $('feature-desc').textContent = mod.shortDesc;
+          $('feature-counter').textContent = `Module ${i + 1} of ${FEATURE_MODULES.length}`;
+          $('feature-frame-url').textContent = `SaudaOne — ${mod.title}`;
+          $('feature-bullets').innerHTML = mod.bullets.map((b) => `
+          <li class="fade-up flex items-start gap-2.5 bg-slate-50 border border-slate-200/80 rounded-lg px-3.5 py-2.5">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-green-100 text-green-700 flex items-center justify-center shrink-0"><svg class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+            <span class="font-medium text-ink-900">${b}</span></li>`).join('');
+          $('feature-mock').innerHTML = renderFeatureMock(mod);
+        };
+        tabs.innerHTML = FEATURE_MODULES.map((m, i) => `
+        <button type="button" role="tab" data-feature-idx="${i}" aria-controls="feature-panel">
+          <span class="tab-num">${i + 1}</span><span class="truncate">${m.title}</span>
+        </button>`).join('');
+        tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => render(Number(b.dataset.featureIdx))));
+        enableArrowNav(tabs, (i) => {
+          render(i);
+          tabs.querySelectorAll('button')[i].focus();
+        });
+        grid.innerHTML = FEATURE_MODULES.map((m, i) => `
+        <button type="button" data-overview-idx="${i}" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-forge-400 hover:-translate-y-0.5 hover:shadow-card transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-500">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-display text-[15px] font-bold text-ink-900">${m.title}</span>
+            <span class="text-[11px] font-semibold text-forge-600 bg-forge-50 px-2 py-0.5 rounded-full shrink-0">${m.bullets.length} features</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${m.shortDesc}</p>
+        </button>`).join('');
+        grid.querySelectorAll('button').forEach((c) => c.addEventListener('click', () => {
+          render(Number(c.dataset.overviewIdx), false);
+          $('features').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }));
+        document.querySelectorAll('[data-jump-feature]').forEach((l) => l.addEventListener('click', () => {
+          const idx = Number(l.dataset.jumpFeature);
+          if (!Number.isNaN(idx)) render(idx, false);
+        }));
+        render(0, false);
+      }
+
+      function enableArrowNav(container, onMove) {
+        container.addEventListener('keydown', (e) => {
+          const btns = [...container.querySelectorAll('button[role="tab"]')];
+          const cur = btns.findIndex((b) => b === document.activeElement);
+          if (cur < 0) return;
+          let next = null;
+          if (['ArrowDown', 'ArrowRight'].includes(e.key)) next = (cur + 1) % btns.length;
+          if (['ArrowUp', 'ArrowLeft'].includes(e.key)) next = (cur - 1 + btns.length) % btns.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = btns.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            onMove(next);
+          }
+        });
+      }
+      /* ---------- Dashboard preview ---------- */
+      function dashMock(idx) {
+        const hbar = (label, val, w, color, sub = '') => `
+        <div><div class="flex justify-between text-sm mb-1.5"><span class="font-semibold text-ink-900">${label}</span><span class="text-slate-500">${val}</span></div>
+        <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full ${color} transition-[width] duration-1000 ease-out" style="width:0" data-w="${w}"></div></div>${sub ? `<p class="mt-1 text-[11px] text-slate-400">${sub}</p>` : ''}</div>`;
+        switch (idx) {
+          case 0: {
+            const m = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+            const a = [40, 52, 48, 66, 60, 74, 82, 78, 90, 86, 96, 100],
+              b = [36, 44, 50, 54, 58, 62, 66, 72, 74, 80, 82, 86];
+            return `<div class="fade-up">
+            <div class="flex items-center gap-5 text-xs text-slate-500 mb-4"><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-brand-600"></i>This financial year</span><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-slate-300"></i>Last financial year</span></div>
+            <div class="h-56 sm:h-64 flex items-end gap-1.5 sm:gap-3 border-b border-slate-200 pb-0.5">
+              ${m.map((_, i) => `<div class="flex-1 h-full flex items-end gap-0.5 sm:gap-1"><div class="bar-y flex-1 rounded-t bg-brand-600" style="height:${a[i]}%;animation-delay:${i * 50}ms"></div><div class="bar-y flex-1 rounded-t bg-slate-300" style="height:${b[i]}%;animation-delay:${i * 50 + 30}ms"></div></div>`).join('')}
+            </div>
+            <div class="mt-2 flex gap-1.5 sm:gap-3">${m.map((x) => `<span class="flex-1 text-center text-[10px] sm:text-xs text-slate-500">${x}</span>`).join('')}</div>
+          </div>`;
+          }
+          case 1:
+            return `<div class="fade-up grid sm:grid-cols-2 gap-x-10 gap-y-6">
+            ${hbar('TMT Fe500D','1,020 MT',85,'bg-gradient-to-r from-forge-500 to-forge-400','12 open orders')}
+            ${hbar('TMT Fe550D','720 MT',60,'bg-gradient-to-r from-brand-600 to-brand-400','8 open orders')}
+            ${hbar('Structural','450 MT',38,'bg-gradient-to-r from-forge-500 to-forge-400','5 open orders')}
+            ${hbar('Others','290 MT',24,'bg-gradient-to-r from-brand-600 to-brand-400','3 open orders')}
+          </div>`;
+          case 2: {
+            const rows = [
+              ['Balaji Infra', '₹4,20,000', 100],
+              ['Shree Constructions', '₹3,40,000', 81],
+              ['Krishna Traders', '₹2,00,000', 48],
+              ['Vijay Steel Works', '₹1,45,000', 35],
+              ['Om Sai Builders', '₹60,000', 14]
+            ];
+            return `<div class="fade-up space-y-5">${rows.map(([n, v, w]) => hbar(n, v, w, 'bg-gradient-to-r from-red-500 to-forge-400')).join('')}</div>`;
+          }
+          case 3: {
+            const rows = [
+              ['Brand X', 'TMT Fe500D', '800', '620', '180'],
+              ['Brand Y', 'TMT Fe550D', '450', '430', '20'],
+              ['Brand Z', 'Structural', '300', '120', '180'],
+              ['Brand W', 'TMT Fe500D', '600', '410', '190']
+            ];
+            return `<div class="fade-up overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-500"><tr><th class="px-4 py-3 font-semibold">Brand</th><th class="px-4 py-3 font-semibold">Division</th><th class="px-4 py-3 font-semibold text-right">Purchase (MT)</th><th class="px-4 py-3 font-semibold text-right">Sale (MT)</th><th class="px-4 py-3 font-semibold text-right">Stock (MT)</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">${rows.map((r) => `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold text-ink-900">${r[0]}</td><td class="px-4 py-3 text-slate-600">${r[1]}</td><td class="px-4 py-3 text-right text-slate-600">${r[2]}</td><td class="px-4 py-3 text-right text-slate-600">${r[3]}</td><td class="px-4 py-3 text-right font-bold ${Number(r[4]) < 50 ? 'text-red-600' : 'text-green-700'}">${r[4]}</td></tr>`).join('')}</tbody></table></div>`;
+          }
+          case 4: {
+            const items = [
+              ['Order created', 'ORD-1046 · Balaji Infra · 60 MT', 'Just now', 'bg-brand-600'],
+              ['Loading order created', 'LD-2205 · Vendor A · 40 MT', '12 min ago', 'bg-forge-500'],
+              ['Payment received', 'Shree Constructions · ₹2,00,000', '1 hr ago', 'bg-green-600'],
+              ['Purchase recorded', 'PUR-0315 · Plant C · 250 MT', '3 hrs ago', 'bg-ink-700']
+            ];
+            return `<ol class="fade-up relative border-l-2 border-slate-200 ml-3 space-y-6">${items.map(([t, d, w, c]) => `
+            <li class="pl-6 relative"><span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full ${c} ring-4 ring-white"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><p class="font-semibold text-ink-900">${t}</p><span class="text-xs text-slate-400">${w}</span></div><p class="text-sm text-slate-600">${d}</p></li>`).join('')}</ol>`;
+          }
+          default: {
+            const b = [
+              ['0–15 days', '₹3,10,000', 42, 'bg-green-500'],
+              ['16–30 days', '₹2,60,000', 35, 'bg-amber-400'],
+              ['31–60 days', '₹4,20,000', 56, 'bg-forge-500'],
+              ['60+ days', '₹1,45,000', 20, 'bg-red-500']
+            ];
+            return `<div class="fade-up"><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">${b.map(([l, v,, c]) => `<div class="rounded-xl border border-slate-200 p-4"><span class="inline-block w-2.5 h-2.5 rounded-full ${c}"></span><p class="mt-2 text-xs font-semibold text-slate-500">${l}</p><p class="font-display text-lg font-extrabold text-ink-900">${v}</p></div>`).join('')}</div>
+            <div class="space-y-4">${b.map(([l, v, w, c]) => hbar(l, v, w, c)).join('')}</div></div>`;
+          }
+        }
+      }
+
+      function initDashboardPreview() {
+        const tabs = $('dashboard-tabs');
+        const render = (i) => {
+          const v = DASHBOARD_VIEWS[i];
+          tabs.querySelectorAll('button').forEach((b, idx) => {
+            const on = idx === i;
+            b.setAttribute('aria-selected', String(on));
+            b.tabIndex = on ? 0 : -1;
+            b.className = 'shrink-0 px-4 py-2.5 rounded-xl text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400 ' +
+              (on ? 'bg-forge-500 text-white font-semibold shadow-lg shadow-forge-500/25' : 'bg-white/5 text-slate-300 font-medium border border-white/10 hover:bg-white/10');
+          });
+          $('dash-title').textContent = v.name;
+          $('dash-description').textContent = v.description;
+          const mock = $('dash-mock');
+          mock.innerHTML = dashMock(i);
+          animateBars(mock);
+        };
+        tabs.innerHTML = DASHBOARD_VIEWS.map((v, i) => `<button type="button" role="tab" data-dash-idx="${i}" aria-controls="dashboard-panel">${v.name}</button>`).join('');
+        tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => render(Number(b.dataset.dashIdx))));
+        enableArrowNav(tabs, (i) => {
+          render(i);
+          tabs.querySelectorAll('button')[i].focus();
+        });
+        render(0);
+      }
+      /* ---------- FAQ ---------- */
+      function initFaq() {
+        const c = $('faq-accordion');
+        c.innerHTML = FAQ_ITEMS.map((it, i) => `
+        <div class="rounded-2xl border ${i === 0 ? 'border-forge-400/60 bg-forge-50/40' : 'border-slate-200 bg-white'} overflow-hidden transition-colors faq-item">
+          <h3>
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forge-500" aria-expanded="${i === 0}" aria-controls="faq-answer-${i}" id="faq-q-${i}">
+              <span class="font-display text-[15px] sm:text-base font-bold text-ink-900">${it.q}</span>
+              <span class="faq-icon w-8 h-8 rounded-full ${i === 0 ? 'bg-forge-500 text-white rotate-45' : 'bg-slate-100 text-slate-600'} flex items-center justify-center shrink-0 transition-all duration-300">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </button>
+          </h3>
+          <div id="faq-answer-${i}" class="faq-body ${i === 0 ? 'open' : ''}" role="region" aria-labelledby="faq-q-${i}">
+            <div><p class="px-5 pb-5 sm:px-6 sm:pb-6 text-sm sm:text-base text-slate-600 leading-relaxed">${it.a}</p></div>
+          </div>
+        </div>`).join('');
+        c.querySelectorAll('.faq-trigger').forEach((t) => t.addEventListener('click', () => {
+          const open = t.getAttribute('aria-expanded') === 'true';
+          const item = t.closest('.faq-item');
+          t.setAttribute('aria-expanded', String(!open));
+          document.getElementById(t.getAttribute('aria-controls')).classList.toggle('open', !open);
+          const icon = t.querySelector('.faq-icon');
+          icon.classList.toggle('rotate-45', !open);
+          icon.classList.toggle('bg-forge-500', !open);
+          icon.classList.toggle('text-white', !open);
+          icon.classList.toggle('bg-slate-100', open);
+          icon.classList.toggle('text-slate-600', open);
+          item.classList.toggle('border-forge-400/60', !open);
+          item.classList.toggle('bg-forge-50/40', !open);
+          item.classList.toggle('border-slate-200', open);
+          item.classList.toggle('bg-white', open);
+        }));
+      }
+      /* ---------- Header, nav, scroll ---------- */
+      function initHeader() {
+        const header = $('site-header');
+        const progress = $('scroll-progress');
+        const topBtn = $('back-to-top');
+        const update = () => {
+          const y = window.scrollY;
+          const scrolled = y > 24;
+          header.classList.toggle('bg-ink-950/85', scrolled);
+          header.classList.toggle('backdrop-blur-xl', scrolled);
+          header.classList.toggle('border-white/10', scrolled);
+          header.classList.toggle('border-transparent', !scrolled);
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+          const show = y > 700;
+          topBtn.classList.toggle('opacity-0', !show);
+          topBtn.classList.toggle('pointer-events-none', !show);
+          topBtn.classList.toggle('translate-y-3', !show);
+        };
+        window.addEventListener('scroll', update, {
+          passive: true
+        });
+        update();
+        topBtn.addEventListener('click', () => window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        }));
+        // Mobile menu
+        const toggle = $('mobile-menu-toggle'),
+          menu = $('mobile-menu');
+        const setOpen = (open) => {
+          menu.classList.toggle('hidden', !open);
+          toggle.setAttribute('aria-expanded', String(open));
+          $('icon-menu-open').classList.toggle('hidden', open);
+          $('icon-menu-close').classList.toggle('hidden', !open);
+          header.classList.toggle('bg-ink-950', open);
+        };
+        toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+        menu.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => setOpen(false)));
+        // Active section highlight
+        const links = [...document.querySelectorAll('[data-nav]')];
+        const map = {
+          'excel-vs-saudaone': 'home',
+          problems: 'features',
+          'dashboard-preview': 'how-it-works'
+        };
+        const sections = ['home', 'excel-vs-saudaone', 'problems', 'features', 'how-it-works', 'dashboard-preview', 'industries', 'about', 'demo', 'faq']
+          .map((id) => document.getElementById(id)).filter(Boolean);
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            let id = e.target.id;
+            if (id === 'demo') id = 'contact';
+            else if (map[id]) id = map[id];
+            links.forEach((l) => {
+              const on = l.getAttribute('href') === '#' + id;
+              l.classList.toggle('text-white', on);
+              l.classList.toggle('bg-white/10', on);
+              l.classList.toggle('text-slate-300', !on);
+            });
+          });
+        }, {
+          rootMargin: '-45% 0px -50% 0px'
+        });
+        sections.forEach((s) => spy.observe(s));
+      }
+      /* ---------- Config placeholders ---------- */
+      function applyConfig() {
+        document.querySelectorAll('[data-config-email]').forEach((el) => {
+          el.textContent = SAUDAONE_CONFIG.contactEmailPlaceholder || '[Configured Business Email]';
+        });
+        document.querySelectorAll('[data-config-phone]').forEach((el) => {
+          el.textContent = SAUDAONE_CONFIG.contactPhonePlaceholder || '[Configured Contact Number]';
+        });
+      }
+      /* ---------- Demo form ---------- */
+      function initDemoForm() {
+        const form = $('demo-request-form');
+        const box = $('demo-form-status');
+        const btn = $('demo-submit-btn'),
+          btnText = $('demo-submit-text'),
+          spin = $('demo-submit-spinner');
+        if (!form) return;
+        const setErr = (name, msg) => {
+          const input = form.querySelector(`[name="${name}"]`);
+          const el = form.querySelector(`[data-error-for="${name}"]`);
+          if (input) {
+            input.classList.toggle('invalid', !!msg);
+            input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+          }
+          if (el) {
+            el.textContent = msg || '';
+            el.classList.toggle('hidden', !msg);
+          }
+        };
+        const clear = () => ['full_name', 'business_name', 'mobile_number', 'email_address', 'city', 'business_type'].forEach((n) => setErr(n, ''));
+        const show = (type, msg) => {
+          box.classList.remove('hidden', 'bg-green-50', 'border-green-200', 'text-green-800', 'bg-red-50', 'border-red-200', 'text-red-800');
+          box.classList.add(...(type === 'success' ? ['bg-green-50', 'border-green-200', 'text-green-800'] : ['bg-red-50', 'border-red-200', 'text-red-800']));
+          box.textContent = msg;
+          box.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest'
+          });
+        };
+        form.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', () => el.name && setErr(el.name, '')));
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clear();
+          box.classList.add('hidden');
+          if (form.querySelector('#website_url').value.trim()) {
+            show('success', 'Thank you. Your demo request has been received.');
+            form.reset();
+            return;
+          }
+          const d = {
+            full_name: form.full_name.value.trim(),
+            business_name: form.business_name.value.trim(),
+            mobile_number: form.mobile_number.value.trim(),
+            email_address: form.email_address.value.trim(),
+            city: form.city.value.trim(),
+            business_type: form.business_type.value.trim(),
+            monthly_volume: form.monthly_volume.value.trim(),
+            message: form.message.value.trim(),
+          };
+          let bad = false;
+          if (d.full_name.length < 2) {
+            setErr('full_name', 'Please enter your full name.');
+            bad = true;
+          }
+          if (d.business_name.length < 2) {
+            setErr('business_name', 'Please enter your business name.');
+            bad = true;
+          }
+          const digits = d.mobile_number.replace(/[\s\-()]/g, '').replace(/^(\+91|91)/, '');
+          if (!/^\d{10}$/.test(digits)) {
+            setErr('mobile_number', 'Please enter a valid 10-digit mobile number.');
+            bad = true;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email_address)) {
+            setErr('email_address', 'Please enter a valid email address.');
+            bad = true;
+          }
+          if (d.city.length < 2) {
+            setErr('city', 'Please enter your city.');
+            bad = true;
+          }
+          if (!d.business_type) {
+            setErr('business_type', 'Please select your business type.');
+            bad = true;
+          }
+          if (bad) {
+            show('error', 'Please review the highlighted fields and correct any errors before submitting.');
+            const first = form.querySelector('.invalid');
+            if (first) first.focus({
+              preventScroll: true
+            });
+            return;
+          }
+          btn.disabled = true;
+          btnText.textContent = 'Submitting request...';
+          spin.classList.remove('hidden');
+          try {
+            if (SAUDAONE_CONFIG.demoWebhookUrl) {
+              const res = await fetch(SAUDAONE_CONFIG.demoWebhookUrl, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json'
+                },
+                body: JSON.stringify({
+                  ...d,
+                  mobile_number: digits,
+                  source: 'SaudaOne Marketing Website'
+                }),
+              });
+              if (!res.ok) throw new Error('Submission failed');
+            } else {
+              await new Promise((r) => setTimeout(r, 600));
+            }
+            show('success', `Thank you, ${d.full_name}. Your SaudaOne demo request for ${d.business_name} has been received. Our team will reach out shortly to schedule your walkthrough.`);
+            form.reset();
+          } catch (err) {
+            show('error', 'We could not submit your request right now. Please try again in a moment or reach out via the contact details.');
+          } finally {
+            btn.disabled = false;
+            btnText.textContent = 'Request Free Demo';
+            spin.classList.add('hidden');
+          }
+        });
+      }
+      /* ---------- Modal & login ---------- */
+      function initModal() {
+        const modal = $('site-modal');
+        let lastFocus = null;
+        const open = (title, html) => {
+          lastFocus = document.activeElement;
+          $('modal-title').textContent = title;
+          $('modal-body').innerHTML = html;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          $('modal-close-btn').focus();
+        };
+        const close = () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+          if (lastFocus) lastFocus.focus();
+        };
+        $('modal-close-btn').addEventListener('click', close);
+        $('modal-ok-btn').addEventListener('click', close);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) close();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+        });
+        document.querySelectorAll('[data-erp-login]').forEach((l) => l.addEventListener('click', (e) => {
+          e.preventDefault();
+          const url = (SAUDAONE_CONFIG.erpLoginUrl || '').trim();
+          if (url && /^https?:\/\//i.test(url)) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          open('SaudaOne ERP Login', `
+          <p>The SaudaOne ERP login destination is controlled via a single configuration setting, so no production domain is hardcoded.</p>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700 font-mono break-all">SAUDAONE_CONFIG.erpLoginUrl = "https://your-erp-domain/login";</div>
+          <p>Update <strong class="text-ink-900">SAUDAONE_CONFIG.erpLoginUrl</strong> to connect this button to your live SaudaOne ERP login page.</p>`);
+        }));
+        document.querySelectorAll('[data-open-modal]').forEach((b) => b.addEventListener('click', () => {
+          if (b.dataset.openModal === 'privacy') {
+            open('Privacy Policy', `
+            <p><strong class="text-ink-900">SaudaOne Privacy Policy</strong></p>
+            <p>Information submitted through the SaudaOne Demo Request form (name, business name, mobile number, email address, city, and business type) is collected solely for scheduling product demonstrations and responding to business inquiries.</p>
+            <p>We do not sell or rent business contact information to third parties. Before going live, replace this summary with your organisation's finalised Privacy Policy and official contact details.</p>`);
+          } else {
+            open('Terms and Conditions', `
+            <p><strong class="text-ink-900">SaudaOne Terms and Conditions</strong></p>
+            <p>This website provides product information and demonstration scheduling for SaudaOne, a business management ERP for steel traders, distributors, dealers, and suppliers.</p>
+            <p>Access to the SaudaOne ERP application and Customer Portal is governed by the business subscription and service agreement executed upon onboarding. Replace this placeholder text with your finalised legal terms before production release.</p>`);
+          }
+        }));
+      }
+      /* ---------- Scroll reveal ---------- */
+      function initReveal() {
+        const els = document.querySelectorAll('.reveal');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              io.unobserve(en.target);
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: '0px 0px -32px 0px'
+        });
+        els.forEach((el) => io.observe(el));
+      }
+      /* ---------- Init ---------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderStatic();
+          applyConfig();
+          initHeader();
+          initFeatureExplorer();
+          initDashboardPreview();
+          initFaq();
+          initDemoForm();
+          initModal();
+          initReveal();
+          initCounters();
+          $('copyright-year').textContent = String(new Date().getFullYear());
+        } catch (err) {
+          console.error('SaudaOne UI initialization error:', err);
+        }
+      });
+    </script>
+  </body>
+</html>
