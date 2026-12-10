@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaudaOne — How Your Steel Trading Business Runs in One Place</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        steel: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations & fallbacks */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .js-enabled .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .js-enabled .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes pulseFlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.04); opacity: 0.92; }
+        }
+        .flow-active {
+            animation: pulseFlow 1.6s infinite ease-in-out;
+            border-color: #2563eb !important;
+            background-color: #eff6ff !important;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+        }
+
+        @keyframes dashMove {
+            to { stroke-dashoffset: -24; }
+        }
+        .animated-line {
+            stroke-dasharray: 6, 6;
+            animation: dashMove 1s linear infinite;
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+            border: 3px solid #ffffff;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-slate-900">Sauda<span class="text-brand-600">One</span></span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Visual Guide</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium text-slate-600">
+                    <a href="#overview" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">Full Flow</a>
+                    <a href="#orders" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">1. Orders</a>
+                    <a href="#purchases" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">2. Purchases</a>
+                    <a href="#loading-orders" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">3. Loading Plan</a>
+                    <a href="#allocation" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">4. Allocation</a>
+                    <a href="#plant-status" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">5. Plant Live</a>
+                    <a href="#payments" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">7. Payments</a>
+                    <a href="#reports" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">8. Reports</a>
+                </nav>
+
+                <!-- CTA / Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#big-picture" class="hidden sm:inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+                        <span>See Full Map</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#overview" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Complete Business Flow</a>
+            <a href="#orders" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 1: Customer Orders</a>
+            <a href="#purchases" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 2: Create Purchases</a>
+            <a href="#loading-orders" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 3: Loading Orders</a>
+            <a href="#allocation" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 4: Assign Purchases</a>
+            <a href="#plant-status" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 5: Manage Loading</a>
+            <a href="#pending-math" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 6: Pending Math</a>
+            <a href="#payments" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 7: Manage Payments</a>
+            <a href="#reports" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Step 8: Reports & Overview</a>
+            <a href="#big-picture" class="mobile-link block px-3 py-2 rounded-lg text-base font-semibold text-brand-600 bg-brand-50">How Everything Connects</a>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO – WELCOME TO SAUDAONE -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-white via-brand-50/40 to-slate-50 pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100/80 text-brand-700 text-xs sm:text-sm font-bold mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
+                <span>Simple Step-by-Step Guide for TMT Steel Trading</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-4xl mx-auto">
+                From Customer Order to Final Delivery. <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600">Everything in One Place.</span>
+            </h1>
+
+            <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                SaudaOne helps you manage your complete steel trading business, from customer orders and purchases to loading, dispatch, payments, and reports.
+            </p>
+
+            <!-- Animated Overview Pipeline -->
+            <div class="mt-12 max-w-6xl mx-auto">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-200/80">
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="hero-pipeline">
+                        <!-- Node 1 -->
+                        <div class="hero-step px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 transition-all duration-300">
+                            <span class="text-lg">📝</span> Customer Order
+                        </div>
+                        <span class="text-brand-500 font-bold text-xl">→</span>
+                        <!-- Node 2 -->
+                        <div class="hero-step px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 transition-all duration-300">
+                            <span class="text-lg">🏭</span> Purchase
+                        </div>
+                        <span class="text-brand-500 font-bold text-xl">→</span>
+                        <!-- Node 3 -->
+                        <div class="hero-step px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 transition-all duration-300">
+                            <span class="text-lg">📋</span> Loading Order
+                        </div>
+                        <span class="text-brand-500 font-bold text-xl">→</span>
+                        <!-- Node 4 -->
+                        <div class="hero-step px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 transition-all duration-300">
+                            <span class="text-lg">🏗️</span> Loading Management
+                        </div>
+                        <span class="text-brand-500 font-bold text-xl">→</span>
+                        <!-- Node 5 -->
+                        <div class="hero-step px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 transition-all duration-300">
+                            <span class="text-lg">🚚</span> Dispatch
+                        </div>
+                        <span class="text-brand-500 font-bold text-xl">→</span>
+                        <!-- Node 6 -->
+                        <div class="hero-step px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 transition-all duration-300">
+                            <span class="text-lg">💰</span> Payment
+                        </div>
+                        <span class="text-brand-500 font-bold text-xl">→</span>
+                        <!-- Node 7 -->
+                        <div class="hero-step px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 transition-all duration-300">
+                            <span class="text-lg">📊</span> Reports
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-base sm:text-lg font-extrabold text-slate-900">
+                            "One connected system. Every step tracked. No confusion."
+                        </p>
+                        <a href="#overview" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-brand-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm">
+                            <span>Start Visual Tour</span>
+                            <span>↓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: UNDERSTAND THE COMPLETE BUSINESS FLOW -->
+    <section id="overview" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+            <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">The Daily Journey</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Understand the Complete Business Flow</h2>
+            <p class="mt-3 text-lg text-slate-600">
+                A typical steel trading business works in 9 simple steps. Follow the numbers below to see how one day connects to the next.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+            <!-- 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">1</span>
+                    <span class="text-2xl">📞</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Customer Asks for Material</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">A buyer calls or messages you asking for TMT bars of a specific brand, size, and grade.</p>
+            </div>
+
+            <!-- 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">2</span>
+                    <span class="text-2xl">📝</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Create a Customer Order</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">You enter the deal in SaudaOne so you never forget what the customer promised to buy.</p>
+            </div>
+
+            <!-- 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">3</span>
+                    <span class="text-2xl">🏭</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Create a Purchase</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">You arrange steel from a vendor or plant and record that stock inside SaudaOne.</p>
+            </div>
+
+            <!-- 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">4</span>
+                    <span class="text-2xl">📋</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Create a Loading Order</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">You plan a truck load by creating a Loading Order for the quantity to be lifted today.</p>
+            </div>
+
+            <!-- 5 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">5</span>
+                    <span class="text-2xl">🔗</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Assign Purchase Quantities</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">You link available purchase stock to the Loading Order so the plant knows whose stock to load.</p>
+            </div>
+
+            <!-- 6 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">6</span>
+                    <span class="text-2xl">🏗️</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Manage Actual Loading</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">You update each stage as the truck enters the gate, loads steel, and prepares to exit.</p>
+            </div>
+
+            <!-- 7 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">7</span>
+                    <span class="text-2xl">🚚</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Dispatch the Material</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">Once bills are ready, the truck leaves the plant and heads toward the customer site.</p>
+            </div>
+
+            <!-- 8 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">8</span>
+                    <span class="text-2xl">💳</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Record Payments</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">You record money received from customers and payments made to vendors separately.</p>
+            </div>
+
+            <!-- 9 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm">9</span>
+                    <span class="text-2xl">📊</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Check Pending & Reports</h3>
+                <p class="mt-1.5 text-slate-600 text-sm leading-relaxed">Open one screen to see pending orders, pending money, and stock position anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: STEP 1 – CREATE CUSTOMER ORDERS -->
+    <section id="orders" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                <!-- Left Explanation -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-brand-700 font-bold text-sm">
+                        <span>Step 1</span>
+                        <span>•</span>
+                        <span>Sales Side</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Create Customer Orders</h2>
+                    <p class="text-lg text-slate-700 font-medium">
+                        When a customer asks us for steel, we first create an Order in SaudaOne.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        This tells us what the customer wants, how much material they need, and which brand and grade they have ordered.
+                    </p>
+
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                        <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wide">SaudaOne automatically tracks 3 numbers:</h4>
+                        <ul class="space-y-2 text-slate-700 text-sm sm:text-base">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">✓</span>
+                                <span><strong>Total order quantity</strong> (what they booked)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
+                                <span><strong>Quantity already fulfilled</strong> (what reached Loaded stage)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">✓</span>
+                                <span><strong>Remaining pending quantity</strong> (what is left to send)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium flex items-start gap-3">
+                        <span class="text-xl">💡</span>
+                        <p><strong>Important Rule:</strong> The pending order quantity reduces starting from the <strong>Loaded</strong> stage — not when you just plan a loading order.</p>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Visual -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Sample Order Card -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-blue-400 font-bold">Sample Customer Order</span>
+                                <h3 class="text-xl font-extrabold mt-0.5">ABC Traders</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">Active Order</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-b border-slate-700 text-sm">
+                            <div>
+                                <p class="text-slate-400 text-xs">Brand</p>
+                                <p class="font-bold text-white mt-0.5">Example Steel</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-400 text-xs">Grade</p>
+                                <p class="font-bold text-white mt-0.5">Fe 500D</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-400 text-xs">Order Qty</p>
+                                <p class="font-bold text-blue-400 mt-0.5">100 MT</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-400 text-xs">Rate</p>
+                                <p class="font-bold text-white mt-0.5">₹55,000 / MT</p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Loaded Slider -->
+                        <div class="pt-5">
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="step1-loaded-slider" class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                                    Try moving Loaded Quantity:
+                                </label>
+                                <span id="step1-loaded-badge" class="text-sm font-extrabold text-emerald-400">40 MT Loaded</span>
+                            </div>
+                            <input id="step1-loaded-slider" type="range" min="0" max="100" step="10" value="40" class="w-full">
+
+                            <!-- Visual Math Box -->
+                            <div class="mt-5 bg-slate-950/60 rounded-2xl p-4 border border-slate-700/80">
+                                <div class="grid grid-cols-3 gap-2 text-center">
+                                    <div class="p-2 rounded-xl bg-slate-800/80">
+                                        <p class="text-xs text-slate-400">Ordered</p>
+                                        <p class="text-lg sm:text-xl font-extrabold text-white">100 MT</p>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-emerald-950/60 border border-emerald-700/40">
+                                        <p class="text-xs text-emerald-300">Loaded</p>
+                                        <p id="step1-loaded-val" class="text-lg sm:text-xl font-extrabold text-emerald-400">40 MT</p>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-amber-950/60 border border-amber-700/40">
+                                        <p class="text-xs text-amber-300">Pending</p>
+                                        <p id="step1-pending-val" class="text-lg sm:text-xl font-extrabold text-amber-400">60 MT</p>
+                                    </div>
+                                </div>
+                                <p id="step1-formula" class="mt-3 text-center font-mono text-sm sm:text-base font-bold text-blue-300">
+                                    100 MT − 40 MT = 60 MT Pending
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: STEP 2 – CREATE PURCHASES -->
+    <section id="purchases" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+            <!-- Left Visual Card -->
+            <div class="lg:col-span-6 order-2 lg:order-1">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-indigo-600 font-bold">Sample Purchase Record</span>
+                            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">XYZ Steel Supplier</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Stock Available</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 py-5 text-sm">
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <p class="text-slate-500 text-xs">Plant Location</p>
+                            <p class="font-bold text-slate-900 mt-0.5">Example Plant</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <p class="text-slate-500 text-xs">Brand & Grade</p>
+                            <p class="font-bold text-slate-900 mt-0.5">Example Steel • Fe 500D</p>
+                        </div>
+                        <div class="col-span-2 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-indigo-700 text-xs font-bold uppercase">Purchase Quantity</p>
+                                <p class="text-slate-600 text-xs mt-0.5">Can be split across multiple Loading Orders</p>
+                            </div>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-indigo-700">150 MT</span>
+                        </div>
+                    </div>
+
+                    <!-- Split Illustration -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">One Purchase can supply multiple trucks:</p>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                            <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                Loading Order 1<br><span class="text-sm font-extrabold">40 MT</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                Loading Order 2<br><span class="text-sm font-extrabold">50 MT</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
+                                Still Available<br><span class="text-sm font-extrabold">60 MT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Explanation -->
+            <div class="lg:col-span-6 space-y-6 order-1 lg:order-2">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-sm">
+                    <span>Step 2</span>
+                    <span>•</span>
+                    <span>Buying Side</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Create Purchases</h2>
+                <p class="text-lg text-slate-700 font-medium">
+                    Now we need to arrange material to fulfil the customer's order. We record the material we purchase from vendors.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    Purchases tell us how much material we have purchased and where that material is available.
+                </p>
+
+                <!-- Clear Difference Comparison -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
+                        <div class="text-2xl mb-2">🛒</div>
+                        <h4 class="font-extrabold text-slate-900">Customer Order</h4>
+                        <p class="text-sm text-slate-700 mt-1">What our <strong>customer needs</strong> from us.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+                        <div class="text-2xl mb-2">🏭</div>
+                        <h4 class="font-extrabold text-slate-900">Purchase</h4>
+                        <p class="text-sm text-slate-700 mt-1">What we <strong>arrange from our vendor</strong>.</p>
+                    </div>
+                </div>
+
+                <p class="text-sm text-slate-600 bg-white p-4 rounded-xl border border-slate-200">
+                    One purchase can be used for <strong>multiple Loading Orders</strong>, depending on available quantity and the allocation rules in SaudaOne.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: STEP 3 – CREATE LOADING ORDERS -->
+    <section id="loading-orders" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                <!-- Left Explanation -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 text-sky-700 font-bold text-sm">
+                        <span>Step 3</span>
+                        <span>•</span>
+                        <span>Dispatch Planning</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Create Loading Orders</h2>
+                    <p class="text-lg text-slate-700 font-medium">
+                        Once we know which material needs to be delivered, we create a Loading Order.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        A Loading Order tells the plant how much material needs to be prepared and loaded for a customer.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Loading Orders help us manage the <strong>actual movement of material</strong> instead of just tracking big order numbers. For example, a 100 MT customer order can be delivered in two or three truck loads using separate Loading Orders.
+                    </p>
+
+                    <!-- Visual Chain -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">How Dispatch Starts:</p>
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-bold text-sm sm:text-base">
+                            <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800">Customer Order</span>
+                            <span class="text-brand-600">→</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-brand-600 text-white shadow-sm">Loading Order</span>
+                            <span class="text-brand-600">→</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800">Plant Loading</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Loading Order Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border-2 border-brand-200 shadow-lg relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-brand-600 text-white text-xs font-extrabold px-4 py-1.5 rounded-bl-2xl">
+                            DISPATCH INSTRUCTION
+                        </div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-2xl">
+                                📋
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-brand-600 uppercase">Loading Order</span>
+                                <h3 class="text-2xl font-extrabold text-slate-900">LO-001</h3>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <div class="flex justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500 text-sm">Party (Customer)</span>
+                                <span class="font-bold text-slate-900">ABC Traders</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500 text-sm">Brand</span>
+                                <span class="font-bold text-slate-900">Example Steel</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500 text-sm">Grade</span>
+                                <span class="font-bold text-slate-900">Fe 500D</span>
+                            </div>
+                            <div class="flex justify-between pt-2 items-center">
+                                <span class="text-slate-600 font-semibold text-sm">Planned Quantity</span>
+                                <span class="text-xl font-extrabold text-brand-600 bg-brand-50 px-3 py-1 rounded-lg">40 MT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: STEP 4 – ASSIGN PURCHASES TO LOADING ORDERS -->
+    <section id="allocation" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-sm mb-3">
+                <span>Step 4</span>
+                <span>•</span>
+                <span>Most Important Step</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Assign Purchases to Loading Orders</h2>
+            <p class="mt-3 text-lg text-slate-700 font-medium">
+                Before loading material, we need to tell the system which purchase the material will come from.
+            </p>
+            <p class="mt-2 text-slate-600">
+                This helps us know exactly which purchase is being used for each Loading Order.
+            </p>
+        </div>
+
+        <!-- Part A: Interactive Split Allocation Demo -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/70 border border-slate-200 mb-12 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-900">Example: Combining Two Purchases for One 120 MT Loading Order</h3>
+                    <p class="text-sm text-slate-600 mt-1">Click the button to watch how quantities move from Purchase A and Purchase B into the Loading Order.</p>
+                </div>
+                <button id="toggle-allocation-btn" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm px-5 py-3 rounded-xl shadow-md transition cursor-pointer shrink-0">
+                    <span id="alloc-btn-text">Animate Assignment (120 MT)</span>
+                    <span>⚡</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-center mt-8">
+                <!-- Source Purchases (Left 5 cols) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Purchase A -->
+                    <div id="purchase-a-card" class="p-5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 transition-all duration-500">
+                        <div class="flex justify-between items-center">
+                            <span class="font-extrabold text-slate-900 text-lg">Purchase A</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">100 MT Available</span>
+                        </div>
+                        <div class="mt-3 w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                            <div id="purchase-a-bar" class="bg-indigo-600 h-3 rounded-full transition-all duration-700" style="width: 100%"></div>
+                        </div>
+                        <div class="mt-2 flex justify-between text-xs font-bold">
+                            <span class="text-indigo-700" id="purchase-a-assigned">Assigned: 100 MT</span>
+                            <span class="text-slate-500" id="purchase-a-left">Remaining: 0 MT</span>
+                        </div>
+                    </div>
+
+                    <!-- Purchase B -->
+                    <div id="purchase-b-card" class="p-5 rounded-2xl border-2 border-sky-200 bg-sky-50/40 transition-all duration-500">
+                        <div class="flex justify-between items-center">
+                            <span class="font-extrabold text-slate-900 text-lg">Purchase B</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">80 MT Available</span>
+                        </div>
+                        <div class="mt-3 w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                            <div id="purchase-b-bar" class="bg-sky-600 h-3 rounded-full transition-all duration-700" style="width: 25%"></div>
+                        </div>
+                        <div class="mt-2 flex justify-between text-xs font-bold">
+                            <span class="text-sky-700" id="purchase-b-assigned">Assigned: 20 MT</span>
+                            <span class="text-slate-500" id="purchase-b-left">Remaining: 60 MT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated Arrows (Middle 2 cols) -->
+                <div class="lg:col-span-2 flex flex-col items-center justify-center py-2">
+                    <div class="hidden lg:flex flex-col items-center gap-2 text-brand-600 font-extrabold text-sm">
+                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">100 MT →</span>
+                        <svg class="w-12 h-8 text-brand-500" viewBox="0 0 60 24" fill="none">
+                            <path d="M2 12H54M54 12L46 4M54 12L46 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="animated-line"/>
+                        </svg>
+                        <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800">20 MT →</span>
+                    </div>
+                    <div class="lg:hidden text-brand-600 font-extrabold text-center text-sm py-1">
+                        ↓ 100 MT + 20 MT Assigned ↓
+                    </div>
+                </div>
+
+                <!-- Target Loading Order (Right 4 cols) -->
+                <div class="lg:col-span-4">
+                    <div id="target-lo-card" class="p-6 rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-lg transition-all duration-500">
+                        <span class="text-xs uppercase tracking-wider text-blue-200 font-bold">Target Loading Order</span>
+                        <h4 class="text-2xl font-extrabold mt-1">120 MT Required</h4>
+
+                        <div class="mt-5 space-y-2.5 bg-white/10 rounded-2xl p-4 backdrop-blur-sm text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-blue-100">From Purchase A:</span>
+                                <span id="lo-from-a" class="font-extrabold">100 MT</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-100">From Purchase B:</span>
+                                <span id="lo-from-b" class="font-extrabold">20 MT</span>
+                            </div>
+                            <div class="pt-2 border-t border-white/20 flex justify-between text-base font-extrabold">
+                                <span>Total Assigned:</span>
+                                <span id="lo-total-assigned" class="text-emerald-300">120 MT ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part B: Allocated vs Locked Quantity Explained Simply -->
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl reveal">
+            <div class="max-w-3xl mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">How SaudaOne Protects Your Stock</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">Allocated Quantity vs. Locked Quantity</h3>
+                <p class="mt-2 text-slate-300 text-sm sm:text-base">
+                    SaudaOne tracks four clear numbers on every purchase so you never double-book the same steel. Notice that <strong>Locked Quantity is separate from Allocated Quantity</strong>.
+                </p>
+            </div>
+
+            <!-- 4 Metric Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700">
+                    <p class="text-xs text-slate-400">Total Purchase Quantity</p>
+                    <p class="text-2xl font-extrabold text-white mt-1">150 MT</p>
+                    <p class="text-xs text-slate-400 mt-1">Total bought from vendor</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800 border border-blue-500/40">
+                    <p class="text-xs text-blue-300">Allocated Quantity</p>
+                    <p class="text-2xl font-extrabold text-blue-400 mt-1">40 MT</p>
+                    <p class="text-xs text-slate-400 mt-1">Already assigned to Loading Orders</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800 border border-amber-500/40">
+                    <p class="text-xs text-amber-300">Locked Quantity</p>
+                    <p class="text-2xl font-extrabold text-amber-400 mt-1">20 MT</p>
+                    <p class="text-xs text-slate-400 mt-1">Reserved separately for loading</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-950/70 border border-emerald-500/50">
+                    <p class="text-xs text-emerald-300">Safe Available Stock</p>
+                    <p class="text-2xl font-extrabold text-emerald-400 mt-1">90 MT</p>
+                    <p class="text-xs text-emerald-200/80 mt-1">Ready for new Loading Orders</p>
+                </div>
+            </div>
+
+            <!-- Two Clear Calculation Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-800/90 border border-slate-700">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Calculation 1</span>
+                    <h4 class="text-lg font-bold text-white mt-1">Available without locked quantity</h4>
+                    <div class="my-4 p-3.5 rounded-xl bg-slate-950 font-mono text-base sm:text-lg font-extrabold text-blue-300 text-center">
+                        150 MT − 40 MT = 110 MT
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Available without locked quantity tells us the quantity <strong>not yet allocated</strong>.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-800/90 border border-emerald-600/50">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Calculation 2</span>
+                    <h4 class="text-lg font-bold text-white mt-1">Available after considering locked quantity</h4>
+                    <div class="my-4 p-3.5 rounded-xl bg-slate-950 font-mono text-base sm:text-lg font-extrabold text-emerald-300 text-center">
+                        150 MT − 40 MT − 20 MT = 90 MT
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Available after locked quantity tells us how much more material can <strong>safely be used</strong> after considering material already reserved for loading.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: STEP 5 – MANAGE LOADING ORDERS -->
+    <section id="plant-status" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-sm mb-3">
+                    <span>Step 5</span>
+                    <span>•</span>
+                    <span>Live Plant Tracking</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Manage Loading Orders</h2>
+                <p class="mt-3 text-lg text-slate-700 font-medium">
+                    Creating a Loading Order is only the beginning. We also need to track what is happening at the plant.
+                </p>
+                <p class="mt-2 text-slate-600">
+                    Click any stage below (or hit Play) to see how a truck moves through the real SaudaOne status workflow.
+                </p>
+            </div>
+
+            <!-- Interactive Progress Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button id="play-status-btn" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                    <span id="play-status-icon">▶</span>
+                    <span id="play-status-label">Play Truck Journey</span>
+                </button>
+                <span class="text-xs text-slate-500 font-medium">Click any status card below to inspect it</span>
+            </div>
+
+            <!-- 8-Stage Main Pipeline -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-8" id="status-pipeline-grid">
+                <button type="button" data-step="0" class="status-node text-left p-3.5 rounded-2xl border-2 border-brand-600 bg-brand-50 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-brand-700">1.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Planned</div>
+                </button>
+                <button type="button" data-step="1" class="status-node text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-brand-300 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-slate-500">2.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Waiting Entry</div>
+                </button>
+                <button type="button" data-step="2" class="status-node text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-brand-300 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-slate-500">3.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Waiting Inside</div>
+                </button>
+                <button type="button" data-step="3" class="status-node text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-brand-300 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-slate-500">4.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Loading</div>
+                </button>
+                <button type="button" data-step="4" class="status-node text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-brand-300 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-emerald-600">5.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Loaded</div>
+                </button>
+                <button type="button" data-step="5" class="status-node text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-brand-300 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-slate-500">6.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Loaded Out</div>
+                </button>
+                <button type="button" data-step="6" class="status-node text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-brand-300 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-slate-500">7.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Dispatched</div>
+                </button>
+                <button type="button" data-step="7" class="status-node text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-brand-300 transition cursor-pointer">
+                    <div class="text-xs font-extrabold text-slate-500">8.</div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Delivered</div>
+                </button>
+            </div>
+
+            <!-- Active Status Highlight Spotlight -->
+            <div id="status-spotlight" class="bg-gradient-to-r from-brand-50 to-indigo-50 border border-brand-200 rounded-2xl p-6 mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span id="spotlight-badge" class="inline-block px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold">Stage 1 of 8</span>
+                    <h3 id="spotlight-title" class="text-2xl font-extrabold text-slate-900 mt-2">Planned</h3>
+                    <p id="spotlight-desc" class="text-slate-700 text-base mt-1">The loading has been planned.</p>
+                </div>
+                <div id="spotlight-note" class="text-xs font-semibold text-slate-600 bg-white px-4 py-3 rounded-xl border border-slate-200 max-w-xs">
+                    Customer pending order quantity has not reduced yet. It reduces once status reaches <strong>Loaded</strong>.
+                </div>
+            </div>
+
+            <!-- All Statuses Reference Grid (Including Cancelled) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="font-extrabold text-slate-900">1. Planned:</span>
+                    <span class="text-slate-600 text-sm"> The loading has been planned.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="font-extrabold text-slate-900">2. Waiting Entry:</span>
+                    <span class="text-slate-600 text-sm"> The vehicle or material is waiting to enter the plant.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="font-extrabold text-slate-900">3. Waiting Inside:</span>
+                    <span class="text-slate-600 text-sm"> The vehicle has entered the plant and is waiting for its turn.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="font-extrabold text-slate-900">4. Loading:</span>
+                    <span class="text-slate-600 text-sm"> Material is being loaded.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <span class="font-extrabold text-emerald-900">5. Loaded:</span>
+                    <span class="text-emerald-800 text-sm"> Material has been loaded. (Reduces customer pending order!)</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="font-extrabold text-slate-900">6. Loaded Out:</span>
+                    <span class="text-slate-600 text-sm"> Loading is complete and the vehicle is waiting to leave the plant or for bills.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="font-extrabold text-slate-900">7. Dispatched:</span>
+                    <span class="text-slate-600 text-sm"> The material has left for delivery.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <span class="font-extrabold text-slate-900">8. Delivered:</span>
+                    <span class="text-slate-600 text-sm"> The material has reached the customer.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                    <span class="font-extrabold text-rose-900">Separate Outcome — Cancelled:</span>
+                    <span class="text-rose-800 text-sm"> The Loading Order has been cancelled.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: STEP 6 – UNDERSTAND HOW PENDING QUANTITIES ARE CALCULATED -->
+    <section id="pending-math" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl shadow-slate-200/60 border border-slate-200 reveal">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-sm mb-3">
+                    <span>Step 6</span>
+                    <span>•</span>
+                    <span>Crystal Clear Math</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Understand How Pending Quantities Are Calculated</h2>
+                <p class="mt-3 text-lg text-slate-700">
+                    Whenever material reaches the <strong>Loaded</strong> stage, the loaded quantity starts reducing the customer's pending order quantity.
+                </p>
+            </div>
+
+            <!-- Visual Calculation Card -->
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Customer Order</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">100 MT</p>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 shadow-sm">
+                            <p class="text-xs font-bold text-emerald-700 uppercase">Loaded Quantity</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">60 MT</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 shadow-sm">
+                            <p class="text-xs font-bold text-amber-700 uppercase">Pending Order</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-amber-700 mt-1">40 MT</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-4 rounded-xl bg-slate-900 text-white text-center font-mono text-lg sm:text-xl font-extrabold">
+                        100 MT − 60 MT = 40 MT Pending
+                    </div>
+                </div>
+
+                <!-- Separation Rule Box -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="p-5 rounded-2xl bg-blue-50/80 border border-blue-200">
+                        <h4 class="font-extrabold text-slate-900 text-base">Two Separate Tracks — Zero Confusion</h4>
+                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+                            Purchase and loading calculations are kept separate from customer order pending calculations:
+                        </p>
+                        <ul class="mt-3 space-y-2 text-sm text-slate-800">
+                            <li class="flex items-start gap-2">
+                                <span class="text-brand-600 font-bold">1.</span>
+                                <span><strong>Customer Order Pending</strong> tracks what is left to load for the buyer (reduces from <em>Loaded</em> stage).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-600 font-bold">2.</span>
+                                <span><strong>Purchase Allocation & Locked Qty</strong> track how much vendor stock is assigned or reserved for trucks.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: STEP 7 – MANAGE PAYMENTS -->
+    <section id="payments" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                <!-- Left Explanation -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-sm">
+                        <span>Step 7</span>
+                        <span>•</span>
+                        <span>Money Tracking</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Manage Payments</h2>
+                    <p class="text-lg text-slate-700 font-medium">
+                        After selling and delivering material, we also need to manage the money received from customers.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        SaudaOne keeps track of payments and helps us understand how much money we have received and how much is still pending.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <h4 class="font-extrabold text-emerald-950 text-sm">Customer Payments</h4>
+                            <p class="text-xs text-emerald-800 mt-1">Track money billed to buyers and payments received from them.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+                            <h4 class="font-extrabold text-slate-900 text-sm">Vendor Payments</h4>
+                            <p class="text-xs text-slate-700 mt-1">Track purchase bills and payments made to suppliers separately.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Payment Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Customer Ledger Example</span>
+                                <h3 class="text-xl font-extrabold mt-0.5">ABC Traders</h3>
+                            </div>
+                            <span class="text-2xl">💰</span>
+                        </div>
+
+                        <div class="mt-5 space-y-4">
+                            <div class="flex justify-between items-center p-3.5 rounded-xl bg-slate-800">
+                                <span class="text-slate-300 text-sm">Total Outstanding</span>
+                                <span class="text-lg font-extrabold text-white">₹25,00,000</span>
+                            </div>
+
+                            <!-- Interactive Payment Slider -->
+                            <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="payment-slider" class="text-xs font-bold uppercase text-emerald-300">Simulate Payment Received:</label>
+                                    <span id="payment-received-badge" class="text-sm font-extrabold text-emerald-400">₹10,00,000</span>
+                                </div>
+                                <input id="payment-slider" type="range" min="0" max="2500000" step="250000" value="1000000" class="w-full">
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-amber-950/60 border border-amber-500/40 flex justify-between items-center">
+                                <span class="text-amber-200 font-bold text-sm">Remaining Pending</span>
+                                <span id="payment-pending-val" class="text-xl sm:text-2xl font-extrabold text-amber-400">₹15,00,000</span>
+                            </div>
+
+                            <p id="payment-formula" class="text-center font-mono text-sm sm:text-base font-bold text-emerald-300 pt-1">
+                                ₹25,00,000 − ₹10,00,000 = ₹15,00,000 Pending
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: STEP 8 – REPORTS AND BUSINESS OVERVIEW -->
+    <section id="reports" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-100 text-brand-700 font-bold text-sm mb-3">
+                <span>Step 8</span>
+                <span>•</span>
+                <span>Instant Clarity</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Reports and Business Overview</h2>
+            <p class="mt-3 text-lg text-slate-600">
+                All the information entered in different parts of SaudaOne comes together in reports and the dashboard.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+            <!-- Report 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4">🏢</div>
+                <h3 class="font-extrabold text-lg text-slate-900">Division Pending</h3>
+                <p class="mt-2 text-slate-600 text-sm leading-relaxed">See pending quantities grouped clearly by your business divisions or branches.</p>
+            </div>
+
+            <!-- Report 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4">📦</div>
+                <h3 class="font-extrabold text-lg text-slate-900">Order Pending</h3>
+                <p class="mt-2 text-slate-600 text-sm leading-relaxed">How much material is still to be delivered to customers?</p>
+            </div>
+
+            <!-- Report 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">💵</div>
+                <h3 class="font-extrabold text-lg text-slate-900">Payment Pending</h3>
+                <p class="mt-2 text-slate-600 text-sm leading-relaxed">How much money is still to be received?</p>
+            </div>
+
+            <!-- Report 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-4">⏳</div>
+                <h3 class="font-extrabold text-lg text-slate-900">Ageing Details</h3>
+                <p class="mt-2 text-slate-600 text-sm leading-relaxed">How long have orders, purchases, or payments been pending?</p>
+            </div>
+
+            <!-- Report 5 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-4">📚</div>
+                <h3 class="font-extrabold text-lg text-slate-900">Brand Stock Ledger</h3>
+                <p class="mt-2 text-slate-600 text-sm leading-relaxed">Understand the brand-wise stock and pending position.</p>
+            </div>
+
+            <!-- Report 6 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl mb-4">🏭</div>
+                <h3 class="font-extrabold text-lg text-slate-900">Vendor Pending</h3>
+                <p class="mt-2 text-slate-600 text-sm leading-relaxed">How much purchased material is still available or committed?</p>
+            </div>
+
+            <!-- Report 7 (Full Width on LG) -->
+            <div class="sm:col-span-2 lg:col-span-3 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-7 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-brand-600 flex items-center justify-center text-2xl shrink-0">📈</div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Business Performance</h3>
+                        <p class="text-slate-300 text-sm mt-0.5">See your overall sales volume, dispatch speed, and business health on one clean dashboard.</p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/10 text-blue-300 shrink-0">Live Overview</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: HOW EVERYTHING CONNECTS -->
+    <section id="big-picture" class="py-16 lg:py-24 bg-slate-900 text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-blue-400 font-bold text-sm uppercase tracking-wider">The Complete Picture</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">How Everything Connects</h2>
+                <p class="mt-3 text-slate-300 text-base sm:text-lg">
+                    Purchases and Customer Orders are separate records, and they come together smoothly through <strong>Loading Orders</strong> and <strong>Purchase Allocation</strong>.
+                </p>
+            </div>
+
+            <!-- Master Vertical Diagram -->
+            <div class="max-w-2xl mx-auto">
+                <div class="flex flex-col items-center space-y-2">
+                    <!-- Step 1 -->
+                    <div class="w-full p-4 rounded-2xl bg-slate-800 border border-slate-700 text-center font-bold text-base sm:text-lg shadow">
+                        👤 Customer
+                    </div>
+                    <div class="text-blue-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 2 -->
+                    <div class="w-full p-4 rounded-2xl bg-blue-950/80 border border-blue-500/50 text-center font-bold text-base sm:text-lg shadow">
+                        📝 Customer Order <span class="block text-xs font-normal text-blue-300 mt-0.5">What the customer wants to buy</span>
+                    </div>
+                    <div class="text-blue-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 3 -->
+                    <div class="w-full p-4 rounded-2xl bg-indigo-950/80 border border-indigo-500/50 text-center font-bold text-base sm:text-lg shadow">
+                        🏭 Purchase <span class="block text-xs font-normal text-indigo-300 mt-0.5">Separate record of material arranged from vendors</span>
+                    </div>
+                    <div class="text-blue-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 4 & 5 Bridge -->
+                    <div class="w-full p-5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 text-center font-extrabold text-base sm:text-lg shadow-lg border border-blue-400/40">
+                        📋 Loading Order
+                        <div class="text-blue-100 text-sm font-bold my-1">↓</div>
+                        🔗 Purchase Allocation
+                        <span class="block text-xs font-medium text-blue-100 mt-1">Where Customer Order and Purchase meet for dispatch</span>
+                    </div>
+                    <div class="text-blue-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 6 -->
+                    <div class="w-full p-4 rounded-2xl bg-slate-800 border border-slate-700 text-center font-bold text-base sm:text-lg">
+                        🏗️ Loading Management <span class="block text-xs font-normal text-slate-400 mt-0.5">Planned → Waiting Entry → Waiting Inside → Loading</span>
+                    </div>
+                    <div class="text-emerald-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 7 -->
+                    <div class="w-full p-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/50 text-center font-bold text-base sm:text-lg">
+                        ✅ Loaded <span class="block text-xs font-normal text-emerald-300 mt-0.5">Reduces customer's pending order quantity</span>
+                    </div>
+                    <div class="text-emerald-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 8 -->
+                    <div class="w-full p-4 rounded-2xl bg-slate-800 border border-slate-700 text-center font-bold text-base sm:text-lg">
+                        🚚 Dispatch <span class="block text-xs font-normal text-slate-400 mt-0.5">Loaded Out → Dispatched → Delivered</span>
+                    </div>
+                    <div class="text-blue-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 9 -->
+                    <div class="w-full p-4 rounded-2xl bg-slate-800 border border-slate-700 text-center font-bold text-base sm:text-lg">
+                        💳 Payment <span class="block text-xs font-normal text-slate-400 mt-0.5">Customer & Vendor payments tracked clearly</span>
+                    </div>
+                    <div class="text-blue-400 font-extrabold text-xl">↓</div>
+
+                    <!-- Step 10 -->
+                    <div class="w-full p-4 rounded-2xl bg-white text-slate-900 text-center font-extrabold text-base sm:text-lg shadow-lg">
+                        📊 Reports and Dashboard
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 12: FINAL SECTION -->
+    <section class="py-20 lg:py-28 bg-gradient-to-b from-slate-50 to-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-brand-600 text-white font-extrabold text-2xl shadow-lg mb-6">
+                S1
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+                Less Confusion. More Control. One Connected Business.
+            </h2>
+            <p class="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                With SaudaOne, every order, purchase, loading activity, payment, and pending quantity stays connected. You always know what is happening in your business.
+            </p>
+
+            <!-- Closing Summary Strip -->
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                    <div class="text-2xl mb-1">📝</div>
+                    <div class="font-bold text-sm text-slate-900">Clear Orders</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                    <div class="text-2xl mb-1">🔗</div>
+                    <div class="font-bold text-sm text-slate-900">Exact Allocation</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                    <div class="text-2xl mb-1">🚚</div>
+                    <div class="font-bold text-sm text-slate-900">Live Plant Status</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                    <div class="text-2xl mb-1">📊</div>
+                    <div class="font-bold text-sm text-slate-900">Instant Reports</div>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <a href="#hero" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-7 py-3.5 rounded-2xl shadow-md transition">
+                    <span>Review From the Top</span>
+                    <span>↑</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-semibold text-slate-300">SaudaOne — TMT Steel Trading Workflow Guide</p>
+            <p class="mt-1 text-xs text-slate-500">Designed for business owners, accountants, and loading managers.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Back-to-Top Button -->
+    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 hidden bg-slate-900 hover:bg-brand-600 text-white w-12 h-12 rounded-2xl shadow-xl flex items-center justify-center transition transform hover:scale-105 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- Vanilla JavaScript for All Interactions & Animations -->
+    <script>
+        document.documentElement.classList.add('js-enabled');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Hero Pipeline Auto-Highlight Animation
+            const heroSteps = document.querySelectorAll('.hero-step');
+            let currentHeroIdx = 0;
+            if (heroSteps.length > 0) {
+                heroSteps[0].classList.add('flow-active');
+                setInterval(() => {
+                    heroSteps.forEach(el => el.classList.remove('flow-active'));
+                    currentHeroIdx = (currentHeroIdx + 1) % heroSteps.length;
+                    heroSteps[currentHeroIdx].classList.add('flow-active');
+                }, 1700);
+            }
+
+            // 3. Step 1 Interactive Customer Order Pending Slider
+            const step1Slider = document.getElementById('step1-loaded-slider');
+            const step1LoadedBadge = document.getElementById('step1-loaded-badge');
+            const step1LoadedVal = document.getElementById('step1-loaded-val');
+            const step1PendingVal = document.getElementById('step1-pending-val');
+            const step1Formula = document.getElementById('step1-formula');
+
+            if (step1Slider) {
+                step1Slider.addEventListener('input', (e) => {
+                    const loaded = parseInt(e.target.value, 10);
+                    const total = 100;
+                    const pending = total - loaded;
+                    step1LoadedBadge.textContent = `${loaded} MT Loaded`;
+                    step1LoadedVal.textContent = `${loaded} MT`;
+                    step1PendingVal.textContent = `${pending} MT`;
+                    step1Formula.textContent = `${total} MT − ${loaded} MT = ${pending} MT Pending`;
+                });
+            }
+
+            // 4. Step 4 Interactive Purchase Allocation Animation
+            const toggleAllocBtn = document.getElementById('toggle-allocation-btn');
+            const allocBtnText = document.getElementById('alloc-btn-text');
+            const barA = document.getElementById('purchase-a-bar');
+            const barB = document.getElementById('purchase-b-bar');
+            const assignedA = document.getElementById('purchase-a-assigned');
+            const leftA = document.getElementById('purchase-a-left');
+            const assignedB = document.getElementById('purchase-b-assigned');
+            const leftB = document.getElementById('purchase-b-left');
+            const loFromA = document.getElementById('lo-from-a');
+            const loFromB = document.getElementById('lo-from-b');
+            const loTotal = document.getElementById('lo-total-assigned');
+
+            let isAssigned = true;
+            if (toggleAllocBtn) {
+                toggleAllocBtn.addEventListener('click', () => {
+                    if (isAssigned) {
+                        // Reset to 0 assigned so user can watch it fill
+                        barA.style.width = '0%';
+                        barB.style.width = '0%';
+                        assignedA.textContent = 'Assigned: 0 MT';
+                        leftA.textContent = 'Remaining: 100 MT';
+                        assignedB.textContent = 'Assigned: 0 MT';
+                        leftB.textContent = 'Remaining: 80 MT';
+                        loFromA.textContent = '0 MT';
+                        loFromB.textContent = '0 MT';
+                        loTotal.textContent = '0 / 120 MT';
+                        allocBtnText.textContent = 'Assign 120 MT Now';
+                        isAssigned = false;
+
+                        setTimeout(() => {
+                            barA.style.width = '100%';
+                            barB.style.width = '25%';
+                            assignedA.textContent = 'Assigned: 100 MT';
+                            leftA.textContent = 'Remaining: 0 MT';
+                            assignedB.textContent = 'Assigned: 20 MT';
+                            leftB.textContent = 'Remaining: 60 MT';
+                            loFromA.textContent = '100 MT';
+                            loFromB.textContent = '20 MT';
+                            loTotal.textContent = '120 MT ✓';
+                            allocBtnText.textContent = 'Replay Assignment (120 MT)';
+                            isAssigned = true;
+                        }, 650);
+                    }
+                });
+            }
+
+            // 5. Step 5 Interactive Loading Order Status Timeline
+            const statusData = [
+                {
+                    title: 'Planned',
+                    desc: 'The loading has been planned.',
+                    note: 'Customer pending order quantity has not reduced yet. It reduces once status reaches Loaded.'
+                },
+                {
+                    title: 'Waiting Entry',
+                    desc: 'The vehicle or material is waiting to enter the plant.',
+                    note: 'Truck is outside the plant gate waiting for entry permission.'
+                },
+                {
+                    title: 'Waiting Inside',
+                    desc: 'The vehicle has entered the plant and is waiting for its turn.',
+                    note: 'Truck is inside the plant yard and queued for loading.'
+                },
+                {
+                    title: 'Loading',
+                    desc: 'Material is being loaded.',
+                    note: 'Crane and plant team are actively loading TMT steel onto the truck.'
+                },
+                {
+                    title: 'Loaded',
+                    desc: 'Material has been loaded.',
+                    note: 'Milestone! Customer pending order quantity reduces starting from this Loaded stage.'
+                },
+                {
+                    title: 'Loaded Out',
+                    desc: 'Loading is complete and the vehicle is waiting to leave the plant or for bills.',
+                    note: 'Physical loading is finished; invoice and gate pass are being finalized.'
+                },
+                {
+                    title: 'Dispatched',
+                    desc: 'The material has left for delivery.',
+                    note: 'The truck has exited the plant and is on the road to the customer.'
+                },
+                {
+                    title: 'Delivered',
+                    desc: 'The material has reached the customer.',
+                    note: 'Delivery is complete at the customer site.'
+                }
+            ];
+
+            const statusNodes = document.querySelectorAll('.status-node');
+            const spotlightBadge = document.getElementById('spotlight-badge');
+            const spotlightTitle = document.getElementById('spotlight-title');
+            const spotlightDesc = document.getElementById('spotlight-desc');
+            const spotlightNote = document.getElementById('spotlight-note');
+            const playStatusBtn = document.getElementById('play-status-btn');
+            const playStatusLabel = document.getElementById('play-status-label');
+            const playStatusIcon = document.getElementById('play-status-icon');
+
+            let activeStatusIndex = 0;
+            let statusTimer = null;
+
+            function setStatusStage(index) {
+                activeStatusIndex = index;
+                statusNodes.forEach((node, idx) => {
+                    if (idx === index) {
+                        node.classList.remove('border-slate-200', 'bg-slate-50');
+                        node.classList.add('border-brand-600', 'bg-brand-50', 'shadow-md');
+                    } else if (idx < index) {
+                        node.classList.remove('border-slate-200', 'bg-slate-50', 'border-brand-600', 'bg-brand-50', 'shadow-md');
+                        node.classList.add('border-emerald-300', 'bg-emerald-50/50');
+                    } else {
+                        node.classList.remove('border-brand-600', 'bg-brand-50', 'border-emerald-300', 'bg-emerald-50/50', 'shadow-md');
+                        node.classList.add('border-slate-200', 'bg-slate-50');
+                    }
+                });
+
+                const info = statusData[index];
+                spotlightBadge.textContent = `Stage ${index + 1} of 8`;
+                spotlightTitle.textContent = info.title;
+                spotlightDesc.textContent = info.desc;
+                spotlightNote.textContent = info.note;
+            }
+
+            statusNodes.forEach(node => {
+                node.addEventListener('click', () => {
+                    if (statusTimer) {
+                        clearInterval(statusTimer);
+                        statusTimer = null;
+                        playStatusLabel.textContent = 'Play Truck Journey';
+                        playStatusIcon.textContent = '▶';
+                    }
+                    const stepIdx = parseInt(node.getAttribute('data-step'), 10);
+                    setStatusStage(stepIdx);
+                });
+            });
+
+            if (playStatusBtn) {
+                playStatusBtn.addEventListener('click', () => {
+                    if (statusTimer) {
+                        clearInterval(statusTimer);
+                        statusTimer = null;
+                        playStatusLabel.textContent = 'Play Truck Journey';
+                        playStatusIcon.textContent = '▶';
+                    } else {
+                        playStatusLabel.textContent = 'Pause Journey';
+                        playStatusIcon.textContent = '⏸';
+                        statusTimer = setInterval(() => {
+                            const next = (activeStatusIndex + 1) % statusData.length;
+                            setStatusStage(next);
+                        }, 1500);
+                    }
+                });
+            }
+
+            // 6. Step 7 Interactive Payment Calculator (Indian Rupee Formatting)
+            const paymentSlider = document.getElementById('payment-slider');
+            const paymentReceivedBadge = document.getElementById('payment-received-badge');
+            const paymentPendingVal = document.getElementById('payment-pending-val');
+            const paymentFormula = document.getElementById('payment-formula');
+
+            function formatINR(num) {
+                return '₹' + num.toLocaleString('en-IN');
+            }
+
+            if (paymentSlider) {
+                paymentSlider.addEventListener('input', (e) => {
+                    const received = parseInt(e.target.value, 10);
+                    const total = 2500000;
+                    const pending = total - received;
+                    paymentReceivedBadge.textContent = formatINR(received);
+                    paymentPendingVal.textContent = formatINR(pending);
+                    paymentFormula.textContent = `${formatINR(total)} − ${formatINR(received)} = ${formatINR(pending)} Pending`;
+                });
+            }
+
+            // 7. Scroll-Based Reveal Animation
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('active'));
+            }
+
+            // 8. Back-to-Top Button Visibility & Action
+            const backToTopBtn = document.getElementById('back-to-top');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 500) {
+                        backToTopBtn.classList.remove('hidden');
+                    } else {
+                        backToTopBtn.classList.add('hidden');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
