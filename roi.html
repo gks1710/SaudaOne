@@ -1,1 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaudaOne — Steel Distributor ROI Calculator</title>
+    <meta name="description" content="Calculate your steel trading business ROI with SaudaOne ERP. Compare dedicated ERP operations against fragmented Excel sheets with a transparent 9-step financial audit." />
+    <meta name="theme-color" content="#060B16" />
 
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS v4 Browser CDN (matching main SaudaOne site) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @theme {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --color-ink-950: #060B16;
+      --color-ink-900: #0B1324;
+      --color-ink-800: #121C33;
+      --color-ink-700: #1C2842;
+      --color-ink-600: #2A3956;
+      --color-brand-50: #EFF6FF;
+      --color-brand-100: #DBEAFE;
+      --color-brand-200: #BFDBFE;
+      --color-brand-300: #93C5FD;
+      --color-brand-400: #60A5FA;
+      --color-brand-500: #3B82F6;
+      --color-brand-600: #2563EB;
+      --color-brand-700: #1D4ED8;
+      --color-forge-50: #FFF7ED;
+      --color-forge-100: #FFEDD5;
+      --color-forge-400: #FB923C;
+      --color-forge-500: #F97316;
+      --color-forge-600: #EA580C;
+      --shadow-card: 0 1px 2px rgba(11,19,36,.05), 0 8px 24px -12px rgba(11,19,36,.12);
+      --shadow-lift: 0 24px 48px -16px rgba(11,19,36,.25);
+    }
+  </style>
+
+    <style>
+      html {
+        scroll-padding-top: 5.5rem;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #0B1324;
+        background: #F8FAFC;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      /* Backgrounds */
+      .hero-bg {
+        background:
+          radial-gradient(60% 50% at 80% 0%, rgba(37, 99, 235, .35) 0%, transparent 70%),
+          radial-gradient(40% 40% at 10% 20%, rgba(249, 115, 22, .16) 0%, transparent 70%),
+          #060B16;
+      }
+
+      .grid-lines {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, .045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, .045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 100%);
+        mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 100%);
+      }
+
+      .text-gradient {
+        background: linear-gradient(100deg, #FDBA74 0%, #F97316 45%, #FB923C 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* Pulse dot */
+      @keyframes pulseDot {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, .55);
+        }
+
+        70% {
+          box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+        }
+
+        100% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        }
+      }
+
+      .pulse-dot {
+        animation: pulseDot 2s infinite;
+      }
+
+      /* Scroll progress */
+      #scroll-progress {
+        transform-origin: left;
+        transform: scaleX(0);
+      }
+
+      /* Custom Range Slider (SaudaOne Forge Accent) */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: #E2E8F0;
+        outline: none;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #F97316;
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 2px 6px rgba(249, 115, 22, 0.45);
+        cursor: pointer;
+        transition: transform 0.12s ease, background-color 0.12s ease;
+      }
+
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.14);
+        background: #EA580C;
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #F97316;
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 2px 6px rgba(249, 115, 22, 0.45);
+        cursor: pointer;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #0B1324;
+        color: #FFFFFF;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        box-shadow: 0 12px 30px rgba(6, 11, 22, 0.3);
+        border-left: 4px solid #F97316;
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: all 0.22s ease;
+        z-index: 9999;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .pulse-dot {
+          animation: none !important;
+        }
+      }
+
+      /* Print / Client-Ready PDF Styles */
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        body {
+          background: #FFFFFF !important;
+          font-size: 11px !important;
+        }
+
+        #site-header,
+        #back-to-top,
+        .no-print,
+        .toast,
+        input[type="range"],
+        .range-bounds {
+          display: none !important;
+        }
+
+        .hero-bg {
+          padding-top: 20px !important;
+          padding-bottom: 20px !important;
+        }
+
+        .print-avoid-break {
+          break-inside: avoid;
+          page-break-inside: avoid;
+          box-shadow: none !important;
+        }
+
+        .audit-section {
+          page-break-before: always;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="antialiased selection:bg-forge-100 selection:text-ink-900">
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-ink-900 focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+
+    <!-- ================= HEADER (HOME ONLY IN MENU) ================= -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+      <div id="scroll-progress" class="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-forge-500 to-brand-400"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-[72px]">
+          <!-- Brand Logo -->
+          <a href="index.html" class="flex items-center gap-2.5 group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400" aria-label="SaudaOne Home">
+            <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-forge-500 to-forge-600 text-white shadow-lg shadow-forge-500/30 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5h16" />
+                <path d="M4 19h16" />
+                <path d="M9 5v14" />
+                <path d="M15 5v14" />
+                <path d="M4 12h16" />
+              </svg>
+            </span>
+            <span class="flex flex-col leading-none">
+              <span class="font-display font-extrabold text-xl text-white">Sauda<span class="text-forge-400">One</span></span>
+              <span class="text-[10px] font-medium tracking-[.18em] uppercase text-slate-400 mt-1 hidden sm:inline">Steel Trading ERP</span>
+            </span>
+          </a>
+
+          <!-- Desktop Navigation (Only Home) -->
+          <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+            <a href="index.html" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Home</a>
+          </nav>
+
+          <!-- Desktop Actions -->
+          <div class="hidden lg:flex items-center gap-2">
+            <a href="#erp-login" data-erp-login class="px-4 py-2.5 text-sm font-semibold text-white/90 hover:text-white rounded-lg hover:bg-white/10 transition-colors">Login</a>
+            <a href="index.html#demo" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-xl shadow-lg shadow-forge-500/25 transition-all hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 focus-visible:ring-forge-400">Request a Demo</a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <div class="flex lg:hidden items-center gap-2">
+            <a href="index.html" class="inline-flex items-center px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg transition-colors">Home</a>
+            <button id="mobile-menu-toggle" type="button" class="inline-flex items-center justify-center p-2.5 rounded-lg text-slate-200 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+              <svg id="icon-menu-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu (Only Home + Actions) -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-ink-950/95 backdrop-blur-xl border-t border-white/10">
+        <nav class="px-4 pt-3 pb-5 space-y-1" aria-label="Mobile Navigation">
+          <a href="index.html" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5 rounded-lg">Home</a>
+          <div class="pt-3 mt-3 border-t border-white/10 flex flex-col gap-2.5">
+            <a href="#erp-login" data-erp-login class="mobile-nav-link w-full text-center px-4 py-3 text-base font-semibold text-white bg-white/10 hover:bg-white/15 rounded-lg">Login to SaudaOne</a>
+            <a href="index.html#demo" class="mobile-nav-link w-full text-center px-4 py-3 text-base font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-lg">Request a Demo</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero-bg relative overflow-hidden pt-28 sm:pt-32 pb-12 sm:pb-16">
+      <div class="grid-lines absolute inset-0" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold tracking-wide mb-5 backdrop-blur">
+              <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot" aria-hidden="true"></span>
+              Interactive Financial Audit &bull; 9-Step Proof
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1]">
+              SaudaOne Steel Distributor <span class="text-gradient">ROI Calculator</span>
+            </h1>
+
+            <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              Compare dedicated <strong class="text-white font-semibold">SaudaOne ERP</strong> operations against fragmented Excel workflows. Adjust your team size, turnover, and plan to inspect real-time payback and 3-year savings.
+            </p>
+          </div>
+
+          <!-- Calculator Utility Buttons -->
+          <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" id="btnResetTop" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl transition-colors cursor-pointer">
+              Reset Defaults
+            </button>
+            <button type="button" id="btnCopyTop" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-green-600 hover:bg-green-700 rounded-xl shadow-lg shadow-green-600/20 transition-colors cursor-pointer">
+              Copy WhatsApp Summary
+            </button>
+            <button type="button" id="btnPrintTop" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-xl shadow-lg shadow-forge-500/25 transition-colors cursor-pointer">
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MAIN CALCULATOR ================= -->
+    <main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
+
+      <!-- 1. PLAN & BILLING SELECTOR BAR -->
+      <section class="bg-white rounded-3xl border border-slate-200 shadow-card p-5 sm:p-6 print-avoid-break" aria-label="Plan and Billing Selector">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <p class="text-[11px] font-bold uppercase tracking-[.18em] text-forge-600">1. Select SaudaOne Deployment Plan</p>
+              <span class="text-[11px] font-medium text-slate-400">All prices excl. applicable GST</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="radiogroup" aria-label="Deployment Plan">
+              <label class="plan-option relative flex flex-col p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-300 cursor-pointer transition-all" id="planCardStarter">
+                <input type="radio" name="planType" value="starter" class="sr-only" />
+                <span class="flex items-center justify-between gap-2 font-display font-bold text-sm text-ink-900">
+                  <span>Starter</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200/80 text-slate-600">1 Div</span>
+                </span>
+                <span class="mt-1 text-xs font-medium text-slate-600">&#8377;35,000 setup + &#8377;6,500/mo</span>
+              </label>
+
+              <label class="plan-option active relative flex flex-col p-4 rounded-2xl border-2 border-forge-500 bg-forge-50/40 cursor-pointer transition-all" id="planCardStandard">
+                <input type="radio" name="planType" value="standard" checked class="sr-only" />
+                <span class="flex items-center justify-between gap-2 font-display font-bold text-sm text-ink-900">
+                  <span>Standard</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-forge-500 text-white">Popular</span>
+                </span>
+                <span class="mt-1 text-xs font-medium text-slate-600">&#8377;50,000 setup + &#8377;11,000/mo</span>
+              </label>
+
+              <label class="plan-option relative flex flex-col p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-300 cursor-pointer transition-all" id="planCardMulti">
+                <input type="radio" name="planType" value="multidivision" class="sr-only" />
+                <span class="flex items-center justify-between gap-2 font-display font-bold text-sm text-ink-900">
+                  <span>Multi-Division</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-ink-900 text-white">6 Divs</span>
+                </span>
+                <span class="mt-1 text-xs font-medium text-slate-600">&#8377;80,000 setup + &#8377;20,000/mo</span>
+              </label>
+
+              <label class="plan-option relative flex flex-col p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-300 cursor-pointer transition-all" id="planCardCustom">
+                <input type="radio" name="planType" value="custom" class="sr-only" />
+                <span class="flex items-center justify-between gap-2 font-display font-bold text-sm text-ink-900">
+                  <span>Custom Plan</span>
+                </span>
+                <span class="mt-1 text-xs font-medium text-slate-600">Edit setup &amp; monthly fee</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="xl:w-72 shrink-0">
+            <p class="text-[11px] font-bold uppercase tracking-[.18em] text-forge-600 mb-3">Billing Cycle</p>
+            <div class="inline-flex w-full p-1.5 rounded-2xl bg-slate-100 border border-slate-200 gap-1" role="group" aria-label="Billing Cycle Toggle">
+              <button type="button" id="billStandard" data-billing="standard" class="billing-btn flex-1 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ink-900 text-white shadow-sm cursor-pointer">
+                Monthly / Quarterly
+              </button>
+              <button type="button" id="billAnnual" data-billing="annual" class="billing-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-ink-900 cursor-pointer">
+                <span>Annual</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">1 Mo Free</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Plan Drawer -->
+        <div id="customPlanDrawer" class="hidden mt-5 pt-5 border-t border-dashed border-slate-200 grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="customSetupInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Custom One-Time Setup Fee</label>
+            <div class="flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/15">
+              <span class="px-3 py-2.5 bg-slate-50 text-slate-500 text-sm font-semibold border-r border-slate-200">&#8377;</span>
+              <input type="number" id="customSetupInput" value="50000" min="0" max="500000" step="1000" class="w-full px-3 py-2.5 text-sm font-bold text-ink-900 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label for="customMonthlyInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Custom Monthly Retainer</label>
+            <div class="flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/15">
+              <span class="px-3 py-2.5 bg-slate-50 text-slate-500 text-sm font-semibold border-r border-slate-200">&#8377;</span>
+              <input type="number" id="customMonthlyInput" value="11000" min="0" max="200000" step="500" class="w-full px-3 py-2.5 text-sm font-bold text-ink-900 focus:outline-none" />
+              <span class="px-3 py-2.5 bg-slate-50 text-slate-500 text-xs font-semibold border-l border-slate-200">/ mo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MAIN 2-COLUMN DASHBOARD -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: 3 VALUE PILLARS -->
+        <div class="lg:col-span-5 space-y-5">
+
+          <!-- Pillar 1 -->
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-card p-5 sm:p-6 print-avoid-break">
+            <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded bg-brand-600 shrink-0"></span>
+                <h2 class="font-display text-base font-bold text-ink-900">Pillar 1: Daily Excel &amp; Coordination</h2>
+              </div>
+              <span id="p1SubtotalBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200/70 shrink-0">&#8377;10,313/mo</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="staffCountNum">
+                    Team members managing orders, purchase, dispatch &amp; accounts
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <input type="number" id="staffCountNum" value="5" min="1" max="30" step="1" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                    <span class="pr-2 text-[11px] font-semibold text-slate-500">staff</span>
+                  </div>
+                </div>
+                <input type="range" id="staffCountRange" value="5" min="1" max="30" step="1" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>1</span><span>15</span><span>30</span></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="avgSalaryNum">
+                    Average monthly salary per member
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <span class="pl-2 text-xs font-semibold text-slate-500">&#8377;</span>
+                    <input type="number" id="avgSalaryNum" value="22000" min="8000" max="100000" step="1000" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                  </div>
+                </div>
+                <input type="range" id="avgSalaryRange" value="22000" min="8000" max="100000" step="1000" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>&#8377;8,000</span><span>&#8377;50,000</span><span>&#8377;1,00,000</span></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="minsSavedNum">
+                    Minutes saved per person per day
+                    <span class="block text-[11px] font-normal text-slate-500">Eliminating status calls &amp; hunting through Excel files</span>
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <input type="number" id="minsSavedNum" value="45" min="5" max="180" step="5" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                    <span class="pr-2 text-[11px] font-semibold text-slate-500">min</span>
+                  </div>
+                </div>
+                <input type="range" id="minsSavedRange" value="45" min="5" max="180" step="5" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>5 min</span><span>90 min</span><span>180 min</span></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="workDaysNum">
+                    Working days per month
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <input type="number" id="workDaysNum" value="26" min="20" max="30" step="1" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                    <span class="pr-2 text-[11px] font-semibold text-slate-500">days</span>
+                  </div>
+                </div>
+                <input type="range" id="workDaysRange" value="26" min="20" max="30" step="1" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>20</span><span>26</span><span>30</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pillar 2 -->
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-card p-5 sm:p-6 print-avoid-break">
+            <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded bg-forge-500 shrink-0"></span>
+                <h2 class="font-display text-base font-bold text-ink-900">Pillar 2: Absence &amp; Handover Continuity</h2>
+              </div>
+              <span id="p2SubtotalBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200/70 shrink-0">&#8377;7,500/mo</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="absenceDaysNum">
+                    Days/month a key staff member is absent or unavailable
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <input type="number" id="absenceDaysNum" value="3" min="0" max="15" step="1" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                    <span class="pr-2 text-[11px] font-semibold text-slate-500">days</span>
+                  </div>
+                </div>
+                <input type="range" id="absenceDaysRange" value="3" min="0" max="15" step="1" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>0</span><span>7</span><span>15</span></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="disruptionCostNum">
+                    Operational disruption cost per absence day
+                    <span class="block text-[11px] font-normal text-slate-500">Delayed truck loading, reconstructing personal Excel sheets</span>
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <span class="pl-2 text-xs font-semibold text-slate-500">&#8377;</span>
+                    <input type="number" id="disruptionCostNum" value="2500" min="0" max="25000" step="500" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                  </div>
+                </div>
+                <input type="range" id="disruptionCostRange" value="2500" min="0" max="25000" step="500" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>&#8377;0</span><span>&#8377;12,500</span><span>&#8377;25,000</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pillar 3 -->
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-card p-5 sm:p-6 print-avoid-break">
+            <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded bg-green-600 shrink-0"></span>
+                <h2 class="font-display text-base font-bold text-ink-900">Pillar 3: Rate-Difference &amp; Billing Leakage</h2>
+              </div>
+              <span id="p3SubtotalBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200/70 shrink-0">&#8377;10,000/mo</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="turnoverLakhsNum">
+                    Monthly steel turnover (&#8377; Lakhs)
+                    <span class="block text-[11px] font-normal text-slate-500">100 Lakhs = &#8377;1 Crore monthly volume</span>
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <input type="number" id="turnoverLakhsNum" value="100" min="10" max="2000" step="10" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                    <span class="pr-2 text-[11px] font-semibold text-slate-500">L</span>
+                  </div>
+                </div>
+                <input type="range" id="turnoverLakhsRange" value="100" min="10" max="2000" step="10" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>&#8377;10L</span><span>&#8377;10Cr (1000L)</span><span>&#8377;20Cr</span></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700 leading-snug" for="leakagePctNum">
+                    Manual error &amp; margin leakage prevented (%)
+                    <span class="block text-[11px] font-normal text-slate-500">Conservative default: 0.10% (sale-purchase rate &amp; dues)</span>
+                  </label>
+                  <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-brand-600 w-28 shrink-0">
+                    <input type="number" id="leakagePctNum" value="0.10" min="0" max="1" step="0.05" class="w-full bg-transparent px-2 py-1.5 text-sm font-bold text-ink-900 text-right focus:outline-none" />
+                    <span class="pr-2 text-[11px] font-semibold text-slate-500">%</span>
+                  </div>
+                </div>
+                <input type="range" id="leakagePctRange" value="0.10" min="0" max="1" step="0.05" />
+                <div class="range-bounds flex justify-between text-[11px] text-slate-400 mt-1"><span>0.00%</span><span>0.50%</span><span>1.00%</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: 5 EXECUTIVE KPIs + 2 VISUALS -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 5 KPI Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-6 gap-4" aria-label="Executive ROI Summary">
+            <div class="sm:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-card flex flex-col justify-between print-avoid-break">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Monthly Gross Benefit</span>
+              <span id="kpiGrossMonthly" class="mt-2 font-display text-2xl font-extrabold text-ink-900">&#8377;27,813</span>
+              <span class="mt-1.5 text-xs text-slate-500">Combined value of all 3 pillars</span>
+            </div>
+
+            <div class="sm:col-span-2 bg-gradient-to-br from-green-50 to-white rounded-2xl border border-green-200 p-5 shadow-card flex flex-col justify-between print-avoid-break">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-green-700">Net Monthly Gain</span>
+              <span id="kpiNetMonthly" class="mt-2 font-display text-2xl font-extrabold text-green-700">+&#8377;16,813</span>
+              <span id="kpiNetMonthlySub" class="mt-1.5 text-xs text-slate-600">After &#8377;11,000/mo ERP retainer</span>
+            </div>
+
+            <div class="sm:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-card flex flex-col justify-between print-avoid-break">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Setup Payback Period</span>
+              <span id="kpiPayback" class="mt-2 font-display text-2xl font-extrabold text-ink-900">3.0 mos</span>
+              <span id="kpiPaybackSub" class="mt-1.5 text-xs text-slate-500">On &#8377;50,000 one-time setup</span>
+            </div>
+
+            <!-- Signature Dark Highlight KPI Card -->
+            <div class="sm:col-span-3 bg-ink-900 text-white rounded-2xl p-5 shadow-lift ring-1 ring-brand-500/30 relative overflow-hidden flex flex-col justify-between print-avoid-break">
+              <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-brand-600/30 blur-2xl pointer-events-none" aria-hidden="true"></div>
+              <div class="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-forge-500/20 blur-2xl pointer-events-none" aria-hidden="true"></div>
+              <span class="relative text-[11px] font-bold uppercase tracking-wider text-slate-300">Year 1 Net Profit &amp; ROI</span>
+              <span id="kpiYear1Profit" class="relative mt-2 font-display text-3xl font-extrabold text-green-400">+&#8377;1,51,750</span>
+              <span id="kpiYear1Sub" class="relative mt-1.5 text-xs text-slate-300">83.4% Year 1 ROI on &#8377;1,82,000 total spend</span>
+            </div>
+
+            <div class="sm:col-span-3 bg-white rounded-2xl border border-slate-200 p-5 shadow-card flex flex-col justify-between print-avoid-break">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">3-Year Cumulative Net Savings</span>
+              <span id="kpiThreeYearNet" class="mt-2 font-display text-3xl font-extrabold text-green-700">+&#8377;5,55,250</span>
+              <span id="kpiThreeYearSub" class="mt-1.5 text-xs text-slate-500">124.5% 3-Year ROI on &#8377;4,46,000 total spend</span>
+            </div>
+          </section>
+
+          <!-- Visual 1: Stacked Pillar Bar -->
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-card p-5 sm:p-6 print-avoid-break">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-display text-base font-bold text-ink-900">Monthly Value Breakdown by Pillar</h2>
+                <p class="text-xs text-slate-500">Where your operational savings come from each month</p>
+              </div>
+              <strong id="stackedTotalLabel" class="font-display text-sm font-extrabold text-ink-900">Total: &#8377;27,813 / mo</strong>
+            </div>
+
+            <div class="flex w-full h-7 rounded-xl overflow-hidden bg-slate-100 mb-4" role="img" aria-label="Stacked breakdown of monthly savings pillars">
+              <div id="segP1" class="h-full bg-brand-600 flex items-center justify-center text-[11px] font-bold text-white transition-[width] duration-300 overflow-hidden whitespace-nowrap" style="width:37%;">37%</div>
+              <div id="segP2" class="h-full bg-forge-500 flex items-center justify-center text-[11px] font-bold text-white transition-[width] duration-300 overflow-hidden whitespace-nowrap" style="width:27%;">27%</div>
+              <div id="segP3" class="h-full bg-green-600 flex items-center justify-center text-[11px] font-bold text-white transition-[width] duration-300 overflow-hidden whitespace-nowrap" style="width:36%;">36%</div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 mb-1"><span class="w-2.5 h-2.5 rounded-sm bg-brand-600"></span>Staff Time Saved</div>
+                <div><span id="legP1Val" class="font-display text-base font-extrabold text-ink-900">&#8377;10,313</span> <span id="legP1Pct" class="text-xs font-semibold text-slate-500">(37%)</span></div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 mb-1"><span class="w-2.5 h-2.5 rounded-sm bg-forge-500"></span>Absence Continuity</div>
+                <div><span id="legP2Val" class="font-display text-base font-extrabold text-ink-900">&#8377;7,500</span> <span id="legP2Pct" class="text-xs font-semibold text-slate-500">(27%)</span></div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 mb-1"><span class="w-2.5 h-2.5 rounded-sm bg-green-600"></span>Leakage Prevention</div>
+                <div><span id="legP3Val" class="font-display text-base font-extrabold text-ink-900">&#8377;10,000</span> <span id="legP3Pct" class="text-xs font-semibold text-slate-500">(36%)</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Visual 2: 12-Month Break-Even & Cumulative Cash Flow SVG Chart -->
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-card p-5 sm:p-6 print-avoid-break">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-display text-base font-bold text-ink-900">12-Month Break-Even &amp; Cumulative Cash Flow</h2>
+                <p class="text-xs text-slate-500">Month 0 starts at &minus;Setup Fee; each month adds Net Monthly Gain</p>
+              </div>
+              <span id="breakevenBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">Turns Positive: Month 3</span>
+            </div>
+
+            <div id="cashflowChartContainer" class="w-full overflow-hidden"></div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-500"></span>Recovering Setup</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-green-600"></span>Positive Cash Flow</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-forge-500"></span>Break-Even Month</span>
+              </span>
+              <span id="chartEndLabel" class="font-semibold text-ink-900">Month 12 Cumulative: +&#8377;1,51,750</span>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- 3. STEP-BY-STEP JUSTIFIED CALCULATION AUDIT TRAIL -->
+      <section class="audit-section pt-6" aria-label="Step-by-Step Justified Calculation Audit Trail">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-forge-600 mb-2">Transparent Financial Proof</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900 leading-tight">Step-by-Step Justified Calculation Audit Trail</h2>
+            <p class="mt-1.5 text-sm text-slate-600">Every figure in the executive summary is derived below in real time so management can verify each assumption.</p>
+          </div>
+        </div>
+
+        <div id="auditStepsContainer" class="space-y-3.5"></div>
+      </section>
+
+      <!-- Bottom Utility Action Strip -->
+      <section class="no-print pt-4">
+        <div class="rounded-2xl bg-gradient-to-r from-forge-50 via-white to-brand-50 border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p class="font-display text-base font-bold text-ink-900">Ready to share this ROI breakdown with your partners?</p>
+            <p class="text-xs text-slate-600 mt-0.5">Copy a clean WhatsApp summary or export a client-ready PDF audit in one click.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button type="button" id="btnResetBottom" class="flex-1 sm:flex-none px-4 py-2.5 text-xs sm:text-sm font-semibold text-ink-900 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-colors cursor-pointer">Reset Defaults</button>
+            <button type="button" id="btnCopyBottom" class="flex-1 sm:flex-none px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-green-600 hover:bg-green-700 rounded-xl transition-colors cursor-pointer">Copy WhatsApp Summary</button>
+            <button type="button" id="btnPrintBottom" class="flex-1 sm:flex-none px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-xl shadow-sm transition-colors cursor-pointer">Print / Save PDF</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-ink-950 text-slate-300 relative overflow-hidden mt-12">
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-forge-500/60 to-transparent" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <a href="index.html" class="inline-flex items-center gap-2.5 rounded-lg">
+              <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-forge-500 to-forge-600 text-white">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 5h16" />
+                  <path d="M4 19h16" />
+                  <path d="M9 5v14" />
+                  <path d="M15 5v14" />
+                  <path d="M4 12h16" />
+                </svg>
+              </span>
+              <span class="font-display font-extrabold text-xl text-white">Sauda<span class="text-forge-400">One</span></span>
+            </a>
+            <p class="mt-3 text-sm text-slate-400 max-w-md">
+              Dedicated-Server ERP for Indian Steel Distributors — From Excel to Excellence.
+            </p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-3">
+            <a href="index.html" class="px-4 py-2 text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-colors">Home</a>
+            <a href="#erp-login" data-erp-login class="px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg transition-colors">Login</a>
+            <a href="index.html#demo" class="px-4 py-2 text-xs font-semibold text-white bg-forge-500 hover:bg-forge-600 rounded-lg transition-colors">Request a Demo</a>
+          </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <p>&copy; <span id="copyright-year">2026</span> SaudaOne. All rights reserved.</p>
+          <p>Built for TMT Steel Traders, Distributors, Dealers &amp; Suppliers.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="back-to-top" type="button" aria-label="Back to top" class="no-print fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-ink-900 text-white shadow-lift border border-white/10 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-forge-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forge-400">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+    <!-- ERP Login Modal -->
+    <div id="site-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+          <h3 id="modal-title" class="font-display text-lg font-bold text-ink-900">SaudaOne ERP Login</h3>
+          <button type="button" id="modal-close-btn" class="p-2 rounded-lg text-slate-500 hover:text-ink-900 hover:bg-slate-100" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="p-6 text-sm text-slate-600 leading-relaxed space-y-3"></div>
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+          <button type="button" id="modal-ok-btn" class="px-5 py-2 text-sm font-semibold text-white bg-ink-900 hover:bg-ink-700 rounded-lg transition-colors">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ================= ROI CALCULATOR & UI ENGINE ================= -->
+    <script>
+      (function() {
+        'use strict';
+        const SAUDAONE_CONFIG = {
+          erpLoginUrl: '', // e.g. 'https://app.yourdomain.com/login'
+        };
+        const PLANS = {
+          starter: {
+            name: 'Starter Plan',
+            setup: 35000,
+            monthly: 6500
+          },
+          standard: {
+            name: 'Standard Plan',
+            setup: 50000,
+            monthly: 11000
+          },
+          multidivision: {
+            name: 'Multi-Division Plan',
+            setup: 80000,
+            monthly: 20000
+          },
+          custom: {
+            name: 'Custom Plan',
+            setup: 50000,
+            monthly: 11000
+          }
+        };
+        const DEFAULTS = {
+          plan: 'standard',
+          billing: 'standard', // 'standard' (12 mos/yr) | 'annual' (11 mos/yr)
+          customSetup: 50000,
+          customMonthly: 11000,
+          staffCount: 5,
+          avgSalary: 22000,
+          minsSaved: 45,
+          workDays: 26,
+          absenceDays: 3,
+          disruptionCost: 2500,
+          turnoverLakhs: 100,
+          leakagePct: 0.10
+        };
+        const state = Object.assign({}, DEFAULTS);
+        let latestMetrics = null;
+        /* Formatters */
+        const inrFormatter = new Intl.NumberFormat('en-IN', {
+          maximumFractionDigits: 0
+        });
+        const inrDecimalFormatter = new Intl.NumberFormat('en-IN', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        const formatINR = (val) => {
+          const rounded = Math.round(val);
+          return (rounded < 0 ? '-' : '') + '₹' + inrFormatter.format(Math.abs(rounded));
+        };
+        const formatINRDecimal = (val) => (val < 0 ? '-' : '') + '₹' + inrDecimalFormatter.format(Math.abs(val));
+        const formatSignedINR = (val) => {
+          const rounded = Math.round(val);
+          if (rounded > 0) return '+₹' + inrFormatter.format(rounded);
+          if (rounded < 0) return '-₹' + inrFormatter.format(Math.abs(rounded));
+          return '₹0';
+        };
+        const formatCompactINR = (val) => {
+          const abs = Math.abs(val);
+          const sign = val < 0 ? '-' : (val > 0 ? '+' : '');
+          if (abs >= 10000000) return sign + (abs / 10000000).toFixed(1) + 'Cr';
+          if (abs >= 100000) return sign + (abs / 100000).toFixed(1) + 'L';
+          if (abs >= 1000) return sign + Math.round(abs / 1000) + 'k';
+          return sign + Math.round(abs);
+        };
+        const clamp = (val, min, max) => (isNaN(val) ? min : Math.min(Math.max(val, min), max));
+        const $ = (id) => document.getElementById(id);
+        const el = {
+          planRadios: document.querySelectorAll('input[name="planType"]'),
+          planCards: {
+            starter: $('planCardStarter'),
+            standard: $('planCardStandard'),
+            multidivision: $('planCardMulti'),
+            custom: $('planCardCustom')
+          },
+          customDrawer: $('customPlanDrawer'),
+          customSetupInput: $('customSetupInput'),
+          customMonthlyInput: $('customMonthlyInput'),
+          billStandard: $('billStandard'),
+          billAnnual: $('billAnnual'),
+          pairs: [{
+              key: 'staffCount',
+              num: 'staffCountNum',
+              range: 'staffCountRange',
+              min: 1,
+              max: 30,
+              isFloat: false
+            },
+            {
+              key: 'avgSalary',
+              num: 'avgSalaryNum',
+              range: 'avgSalaryRange',
+              min: 8000,
+              max: 100000,
+              isFloat: false
+            },
+            {
+              key: 'minsSaved',
+              num: 'minsSavedNum',
+              range: 'minsSavedRange',
+              min: 5,
+              max: 180,
+              isFloat: false
+            },
+            {
+              key: 'workDays',
+              num: 'workDaysNum',
+              range: 'workDaysRange',
+              min: 20,
+              max: 30,
+              isFloat: false
+            },
+            {
+              key: 'absenceDays',
+              num: 'absenceDaysNum',
+              range: 'absenceDaysRange',
+              min: 0,
+              max: 15,
+              isFloat: false
+            },
+            {
+              key: 'disruptionCost',
+              num: 'disruptionCostNum',
+              range: 'disruptionCostRange',
+              min: 0,
+              max: 25000,
+              isFloat: false
+            },
+            {
+              key: 'turnoverLakhs',
+              num: 'turnoverLakhsNum',
+              range: 'turnoverLakhsRange',
+              min: 10,
+              max: 2000,
+              isFloat: false
+            },
+            {
+              key: 'leakagePct',
+              num: 'leakagePctNum',
+              range: 'leakagePctRange',
+              min: 0,
+              max: 1,
+              isFloat: true
+            }
+          ],
+          p1SubtotalBadge: $('p1SubtotalBadge'),
+          p2SubtotalBadge: $('p2SubtotalBadge'),
+          p3SubtotalBadge: $('p3SubtotalBadge'),
+          kpiGrossMonthly: $('kpiGrossMonthly'),
+          kpiNetMonthly: $('kpiNetMonthly'),
+          kpiNetMonthlySub: $('kpiNetMonthlySub'),
+          kpiPayback: $('kpiPayback'),
+          kpiPaybackSub: $('kpiPaybackSub'),
+          kpiYear1Profit: $('kpiYear1Profit'),
+          kpiYear1Sub: $('kpiYear1Sub'),
+          kpiThreeYearNet: $('kpiThreeYearNet'),
+          kpiThreeYearSub: $('kpiThreeYearSub'),
+          stackedTotalLabel: $('stackedTotalLabel'),
+          segP1: $('segP1'),
+          segP2: $('segP2'),
+          segP3: $('segP3'),
+          legP1Val: $('legP1Val'),
+          legP1Pct: $('legP1Pct'),
+          legP2Val: $('legP2Val'),
+          legP2Pct: $('legP2Pct'),
+          legP3Val: $('legP3Val'),
+          legP3Pct: $('legP3Pct'),
+          breakevenBadge: $('breakevenBadge'),
+          cashflowChartContainer: $('cashflowChartContainer'),
+          chartEndLabel: $('chartEndLabel'),
+          auditStepsContainer: $('auditStepsContainer'),
+          toast: $('toast')
+        };
+        /* Core 9-Step ROI Engine */
+        function computeMetrics() {
+          const setupFee = state.plan === 'custom' ? state.customSetup : PLANS[state.plan].setup;
+          const baseMonthly = state.plan === 'custom' ? state.customMonthly : PLANS[state.plan].monthly;
+          const billedMonthsPerYear = state.billing === 'annual' ? 11 : 12;
+          const annualRetainerCost = baseMonthly * billedMonthsPerYear;
+          const effectiveMonthlyRetainer = annualRetainerCost / 12;
+          const monthlyWorkingHours = state.workDays * 8;
+          const hourlyRate = state.avgSalary / monthlyWorkingHours;
+          const hoursSavedPerPersonDay = state.minsSaved / 60;
+          const staffTimeSavings = state.staffCount * hoursSavedPerPersonDay * state.workDays * hourlyRate;
+          const absenceSavings = state.absenceDays * state.disruptionCost;
+          const monthlyTurnoverINR = state.turnoverLakhs * 100000;
+          const leakageSavings = monthlyTurnoverINR * (state.leakagePct / 100);
+          const monthlyGrossBenefit = staffTimeSavings + absenceSavings + leakageSavings;
+          const netMonthlyGain = monthlyGrossBenefit - effectiveMonthlyRetainer;
+          let paybackMonths = null;
+          let paybackLabel = 'Not recovered';
+          if (setupFee === 0 && netMonthlyGain >= 0) {
+            paybackMonths = 0;
+            paybackLabel = 'Immediate (0.0 mos)';
+          } else if (netMonthlyGain > 0) {
+            paybackMonths = setupFee / netMonthlyGain;
+            paybackLabel = paybackMonths.toFixed(1) + ' months';
+          }
+          const year1Gross = 12 * monthlyGrossBenefit;
+          const year1Cost = setupFee + annualRetainerCost;
+          const year1NetProfit = year1Gross - year1Cost;
+          const year1ROI = year1Cost > 0 ? (year1NetProfit / year1Cost) * 100 : 0;
+          const threeYearGross = 36 * monthlyGrossBenefit;
+          const threeYearCost = setupFee + (3 * annualRetainerCost);
+          const threeYearNetSavings = threeYearGross - threeYearCost;
+          const threeYearROI = threeYearCost > 0 ? (threeYearNetSavings / threeYearCost) * 100 : 0;
+          const cashflow = [];
+          let breakEvenMonth = null;
+          for (let m = 0; m <= 12; m++) {
+            const val = -setupFee + (m * netMonthlyGain);
+            cashflow.push({
+              month: m,
+              value: val
+            });
+            if (breakEvenMonth === null && m >= 1 && val >= 0) breakEvenMonth = m;
+          }
+          if (setupFee === 0 && netMonthlyGain >= 0) breakEvenMonth = 0;
+          return {
+            planName: PLANS[state.plan].name,
+            setupFee,
+            baseMonthly,
+            billedMonthsPerYear,
+            annualRetainerCost,
+            effectiveMonthlyRetainer,
+            monthlyWorkingHours,
+            hourlyRate,
+            hoursSavedPerPersonDay,
+            staffTimeSavings,
+            absenceSavings,
+            monthlyTurnoverINR,
+            leakageSavings,
+            monthlyGrossBenefit,
+            netMonthlyGain,
+            paybackMonths,
+            paybackLabel,
+            year1Gross,
+            year1Cost,
+            year1NetProfit,
+            year1ROI,
+            threeYearGross,
+            threeYearCost,
+            threeYearNetSavings,
+            threeYearROI,
+            cashflow,
+            breakEvenMonth
+          };
+        }
+        /* Render KPIs & Stacked Bar */
+        function renderSummary(m) {
+          el.p1SubtotalBadge.textContent = formatINR(m.staffTimeSavings) + '/mo';
+          el.p2SubtotalBadge.textContent = formatINR(m.absenceSavings) + '/mo';
+          el.p3SubtotalBadge.textContent = formatINR(m.leakageSavings) + '/mo';
+          el.kpiGrossMonthly.textContent = formatINR(m.monthlyGrossBenefit);
+          el.kpiNetMonthly.textContent = formatSignedINR(m.netMonthlyGain);
+          el.kpiNetMonthly.className = 'mt-2 font-display text-2xl font-extrabold ' + (m.netMonthlyGain >= 0 ? 'text-green-700' : 'text-red-600');
+          el.kpiNetMonthlySub.textContent = state.billing === 'annual' ?
+            'After ' + formatINR(m.effectiveMonthlyRetainer) + '/mo eff. retainer (1 mo free)' :
+            'After ' + formatINR(m.effectiveMonthlyRetainer) + '/mo ERP retainer';
+          if (m.paybackMonths === null) {
+            el.kpiPayback.textContent = 'Not recovered';
+            el.kpiPayback.className = 'mt-2 font-display text-2xl font-extrabold text-red-600';
+            el.kpiPaybackSub.textContent = 'Net monthly gain must exceed ₹0';
+          } else {
+            el.kpiPayback.textContent = m.paybackMonths === 0 ? 'Immediate' : m.paybackMonths.toFixed(1) + ' mos';
+            el.kpiPayback.className = 'mt-2 font-display text-2xl font-extrabold text-ink-900';
+            el.kpiPaybackSub.textContent = 'On ' + formatINR(m.setupFee) + ' one-time setup';
+          }
+          el.kpiYear1Profit.textContent = formatSignedINR(m.year1NetProfit);
+          el.kpiYear1Profit.className = 'relative mt-2 font-display text-3xl font-extrabold ' + (m.year1NetProfit >= 0 ? 'text-green-400' : 'text-red-400');
+          el.kpiYear1Sub.textContent = m.year1ROI.toFixed(1) + '% Year 1 ROI on ' + formatINR(m.year1Cost) + ' total spend';
+          el.kpiThreeYearNet.textContent = formatSignedINR(m.threeYearNetSavings);
+          el.kpiThreeYearNet.className = 'mt-2 font-display text-3xl font-extrabold ' + (m.threeYearNetSavings >= 0 ? 'text-green-700' : 'text-red-600');
+          el.kpiThreeYearSub.textContent = m.threeYearROI.toFixed(1) + '% 3-Year ROI on ' + formatINR(m.threeYearCost) + ' total spend';
+          el.stackedTotalLabel.textContent = 'Total: ' + formatINR(m.monthlyGrossBenefit) + ' / mo';
+          const total = m.monthlyGrossBenefit > 0 ? m.monthlyGrossBenefit : 1;
+          const p1Pct = (m.staffTimeSavings / total) * 100;
+          const p2Pct = (m.absenceSavings / total) * 100;
+          const p3Pct = (m.leakageSavings / total) * 100;
+          el.segP1.style.width = p1Pct.toFixed(1) + '%';
+          el.segP1.textContent = p1Pct >= 10 ? Math.round(p1Pct) + '%' : '';
+          el.segP2.style.width = p2Pct.toFixed(1) + '%';
+          el.segP2.textContent = p2Pct >= 10 ? Math.round(p2Pct) + '%' : '';
+          el.segP3.style.width = p3Pct.toFixed(1) + '%';
+          el.segP3.textContent = p3Pct >= 10 ? Math.round(p3Pct) + '%' : '';
+          el.legP1Val.textContent = formatINR(m.staffTimeSavings);
+          el.legP1Pct.textContent = '(' + Math.round(p1Pct) + '%)';
+          el.legP2Val.textContent = formatINR(m.absenceSavings);
+          el.legP2Pct.textContent = '(' + Math.round(p2Pct) + '%)';
+          el.legP3Val.textContent = formatINR(m.leakageSavings);
+          el.legP3Pct.textContent = '(' + Math.round(p3Pct) + '%)';
+        }
+        /* Render 12-Month Break-Even SVG Chart */
+        function renderCashflowChart(m) {
+          if (m.breakEvenMonth !== null) {
+            el.breakevenBadge.textContent = m.breakEvenMonth === 0 ? 'Immediate Break-Even' : 'Turns Positive: Month ' + m.breakEvenMonth;
+            el.breakevenBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700';
+          } else {
+            el.breakevenBadge.textContent = 'Break-Even > 12 Months';
+            el.breakevenBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700';
+          }
+          el.chartEndLabel.textContent = 'Month 12 Cumulative: ' + formatSignedINR(m.cashflow[12].value);
+          const W = 680,
+            H = 235,
+            padLeft = 14,
+            padRight = 14,
+            padTop = 30,
+            padBottom = 34;
+          const chartW = W - padLeft - padRight;
+          const chartH = H - padTop - padBottom;
+          const values = m.cashflow.map(d => d.value);
+          let maxVal = Math.max(0, ...values);
+          let minVal = Math.min(0, ...values);
+          if (maxVal === 0 && minVal === 0) {
+            maxVal = 10000;
+            minVal = -10000;
+          }
+          const range = (maxVal - minVal) || 1;
+          const zeroY = padTop + (maxVal / range) * chartH;
+          const count = m.cashflow.length;
+          const slotW = chartW / count;
+          const barW = Math.min(34, slotW * 0.66);
+          let svg = [`<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="12-month cumulative net cash flow bar chart">`];
+          svg.push(`<line x1="${padLeft}" y1="${padTop}" x2="${W - padRight}" y2="${padTop}" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>`);
+          svg.push(`<line x1="${padLeft}" y1="${H - padBottom}" x2="${W - padRight}" y2="${H - padBottom}" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>`);
+          svg.push(`<line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${W - padRight}" y2="${zeroY.toFixed(1)}" stroke="#64748B" stroke-width="1.5"/>`);
+          m.cashflow.forEach((pt, idx) => {
+            const cx = padLeft + idx * slotW + slotW / 2;
+            const x = cx - barW / 2;
+            const barH = Math.max(2, (Math.abs(pt.value) / range) * chartH);
+            const isPositive = pt.value >= 0;
+            const isBreakEven = m.breakEvenMonth !== null && pt.month === m.breakEvenMonth;
+            const y = isPositive ? (zeroY - barH) : zeroY;
+            let fill = isPositive ? '#16A34A' : '#EF4444';
+            if (isBreakEven) fill = '#F97316';
+            svg.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5" fill="${fill}"><title>Month ${pt.month}: ${formatSignedINR(pt.value)}</title></rect>`);
+            if (isBreakEven) {
+              svg.push(`<rect x="${(x - 2).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="${(barW + 4).toFixed(1)}" height="${(barH + 4).toFixed(1)}" rx="6" fill="none" stroke="#0B1324" stroke-width="1.5" stroke-dasharray="3,2"/>`);
+            }
+            const labelY = isPositive ? Math.max(13, y - 6) : Math.min(H - padBottom + 12, y + barH + 12);
+            const labelColor = isBreakEven ? '#EA580C' : (isPositive ? '#15803D' : '#DC2626');
+            svg.push(`<text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${labelColor}">${formatCompactINR(pt.value)}</text>`);
+            const mLabelColor = isBreakEven ? '#EA580C' : '#475569';
+            const mLabelWeight = isBreakEven ? '800' : '600';
+            svg.push(`<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="${mLabelWeight}" fill="${mLabelColor}">M${pt.month}</text>`);
+          });
+          svg.push('</svg>');
+          el.cashflowChartContainer.innerHTML = svg.join('');
+        }
+        /* Render 9-Step Audit Trail */
+        function renderAuditTrail(m) {
+          const billingNote = state.billing === 'annual' ?
+            `Annual Upfront (11 months billed ÷ 12 = ${formatINR(m.effectiveMonthlyRetainer)}/mo)` :
+            `Standard Billing (${formatINR(m.baseMonthly)}/mo × 12 months)`;
+          const steps = [{
+              num: 'Step 1',
+              title: 'Effective Hourly Staff Cost',
+              accent: 'border-l-brand-600',
+              justification: 'Establishes the true hourly payroll value of your steel distribution office team (sales, purchase, dispatch & accounts) based on standard 8-hour workdays.',
+              formula: 'Avg Monthly Salary ÷ (Working Days × 8 hrs)',
+              liveCalc: `${formatINR(state.avgSalary)} ÷ (${state.workDays} days × 8 hrs = ${m.monthlyWorkingHours} hrs)`,
+              resultLabel: 'Hourly Rate',
+              resultVal: formatINRDecimal(m.hourlyRate) + ' / hr',
+              resultClass: 'text-ink-900',
+              resultExtra: 'Per staff member'
+            },
+            {
+              num: 'Step 2',
+              title: 'Monthly Staff Time-Saving Value (Pillar 1)',
+              accent: 'border-l-brand-600',
+              justification: 'In an Excel-based steel office, staff spend significant daily time calling each other for order status, checking pending loadings, and reconciling multiple files. SaudaOne removes this daily friction.',
+              formula: 'Staff × (Mins Saved ÷ 60) × Working Days × Hourly Rate',
+              liveCalc: `${state.staffCount} × (${state.minsSaved} ÷ 60) × ${state.workDays} × ${formatINRDecimal(m.hourlyRate)}`,
+              resultLabel: 'Monthly Time Value',
+              resultVal: formatINR(m.staffTimeSavings),
+              resultClass: 'text-green-700',
+              resultExtra: `${(state.staffCount * m.hoursSavedPerPersonDay * state.workDays).toFixed(0)} staff hrs saved/mo`
+            },
+            {
+              num: 'Step 3',
+              title: 'Monthly Absence & Handover Continuity Savings (Pillar 2)',
+              accent: 'border-l-forge-500',
+              justification: 'When one person maintains personal Excel sheets and takes leave, truck loading slows down and other staff waste hours reconstructing party commitments. Centralised SaudaOne records keep operations running smoothly.',
+              formula: 'Absence Days/Month × Operational Disruption Cost/Day',
+              liveCalc: `${state.absenceDays} days × ${formatINR(state.disruptionCost)} / day`,
+              resultLabel: 'Continuity Value',
+              resultVal: formatINR(m.absenceSavings),
+              resultClass: 'text-green-700',
+              resultExtra: 'Zero single-person bottleneck'
+            },
+            {
+              num: 'Step 4',
+              title: 'Monthly Rate-Difference & Leakage Prevention (Pillar 3)',
+              accent: 'border-l-green-600',
+              justification: 'Steel distribution runs on high turnover and thin margins. Even a tiny missed sale-purchase rate difference, unbilled gauge/size adjustment, or delayed payment follow-up directly erodes monthly profit.',
+              formula: '(Monthly Turnover in Lakhs × ₹1,00,000) × (Leakage % ÷ 100)',
+              liveCalc: `${formatINR(m.monthlyTurnoverINR)} × (${state.leakagePct.toFixed(2)}% ÷ 100)`,
+              resultLabel: 'Margin Protected',
+              resultVal: formatINR(m.leakageSavings),
+              resultClass: 'text-green-700',
+              resultExtra: `On ₹${state.turnoverLakhs} Lakhs monthly turnover`
+            },
+            {
+              num: 'Step 5',
+              title: 'Total Monthly Gross Benefit',
+              accent: 'border-l-green-600 bg-gradient-to-r from-green-50/70 to-white',
+              justification: 'Combines all three operational value pillars—staff productivity, absence resilience, and margin protection—into your total monthly economic gain before deducting SaudaOne cost.',
+              formula: 'Step 2 + Step 3 + Step 4',
+              liveCalc: `${formatINR(m.staffTimeSavings)} + ${formatINR(m.absenceSavings)} + ${formatINR(m.leakageSavings)}`,
+              resultLabel: 'Gross Monthly Value',
+              resultVal: formatINR(m.monthlyGrossBenefit),
+              resultClass: 'text-green-700',
+              resultExtra: `${formatINR(m.year1Gross)} / year gross`,
+              isSummary: true
+            },
+            {
+              num: 'Step 6',
+              title: 'Effective Monthly ERP Cost & Net Monthly Gain',
+              accent: 'border-l-ink-900 bg-gradient-to-r from-slate-50 to-white',
+              justification: `Deducts your ${m.planName} recurring retainer (${billingNote}, excl. GST) from gross monthly savings to calculate pure net monthly surplus for your selected deployment tier.`,
+              formula: 'Step 5 − Effective Monthly ERP Retainer',
+              liveCalc: `${formatINR(m.monthlyGrossBenefit)} − ${formatINR(m.effectiveMonthlyRetainer)}`,
+              resultLabel: 'Net Monthly Gain',
+              resultVal: formatSignedINR(m.netMonthlyGain),
+              resultClass: m.netMonthlyGain >= 0 ? 'text-green-700' : 'text-red-600',
+              resultExtra: `ERP Retainer: ${formatINR(m.effectiveMonthlyRetainer)}/mo`
+            },
+            {
+              num: 'Step 7',
+              title: 'One-Time Setup Fee Payback Period',
+              accent: 'border-l-forge-500',
+              justification: 'Shows how many months of net monthly operational gain are required to completely recover your one-time dedicated server, domain, database setup, and team onboarding investment.',
+              formula: 'One-Time Setup Fee ÷ Net Monthly Gain (Step 6)',
+              liveCalc: m.netMonthlyGain > 0 ?
+                `${formatINR(m.setupFee)} ÷ ${formatINR(m.netMonthlyGain)} / mo` :
+                `${formatINR(m.setupFee)} ÷ ${formatSignedINR(m.netMonthlyGain)} (Net gain ≤ ₹0)`,
+              resultLabel: 'Payback Period',
+              resultVal: m.paybackLabel,
+              resultClass: m.paybackMonths !== null ? 'text-green-700' : 'text-red-600',
+              resultExtra: m.paybackMonths !== null && m.paybackMonths <= 6 ? 'Fast capital recovery' : 'Recovery horizon'
+            },
+            {
+              num: 'Step 8',
+              title: 'Year 1 Total Investment, Net Profit & ROI %',
+              accent: 'border-l-green-600 bg-gradient-to-r from-green-50/70 to-white',
+              justification: 'Evaluates full first-year financial performance including the one-time setup fee and 12 months of dedicated SaudaOne ERP ownership (or 11 months if billed annually upfront).',
+              formula: '((12 × Step 5) − Year 1 Total Cost) ÷ Year 1 Total Cost × 100',
+              liveCalc: `(${formatINR(m.year1Gross)} − ${formatINR(m.year1Cost)}) ÷ ${formatINR(m.year1Cost)} × 100`,
+              resultLabel: 'Year 1 Net Profit',
+              resultVal: formatSignedINR(m.year1NetProfit),
+              resultClass: m.year1NetProfit >= 0 ? 'text-green-700' : 'text-red-600',
+              resultExtra: `Year 1 ROI: ${m.year1ROI.toFixed(1)}% (Spend: ${formatINR(m.year1Cost)})`,
+              isSummary: true
+            },
+            {
+              num: 'Step 9',
+              title: '3-Year Cumulative Net Savings & 3-Year ROI %',
+              accent: 'border-l-green-600 bg-gradient-to-r from-green-50/70 to-white',
+              justification: 'Because the setup fee is paid only once in Year 1, Years 2 and 3 compound your net return substantially while your dedicated server and historical steel trade data remain fully under your control.',
+              formula: '(36 × Step 5) − (Setup Fee + 3 × Annual Retainer)',
+              liveCalc: `${formatINR(m.threeYearGross)} − (${formatINR(m.setupFee)} + ${formatINR(3 * m.annualRetainerCost)} = ${formatINR(m.threeYearCost)})`,
+              resultLabel: '3-Year Net Savings',
+              resultVal: formatSignedINR(m.threeYearNetSavings),
+              resultClass: m.threeYearNetSavings >= 0 ? 'text-green-700' : 'text-red-600',
+              resultExtra: `3-Year ROI: ${m.threeYearROI.toFixed(1)}%`,
+              isSummary: true
+            }
+          ];
+          el.auditStepsContainer.innerHTML = steps.map((s) => `
+          <article class="bg-white rounded-2xl border border-slate-200 border-l-4 ${s.accent} p-5 shadow-card grid grid-cols-1 md:grid-cols-12 gap-4 items-center print-avoid-break">
+            <div class="md:col-span-9">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${s.isSummary ? 'bg-green-600 text-white' : 'bg-ink-900 text-forge-400'}">${s.num}</span>
+                <h3 class="font-display text-base font-bold text-ink-900">${s.title}</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">${s.justification}</p>
+              <div class="flex flex-wrap gap-x-5 gap-y-1.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs">
+                <div><span class="font-bold uppercase tracking-wider text-[10px] text-slate-500 mr-1.5">Formula:</span><span class="font-mono font-semibold text-ink-900">${s.formula}</span></div>
+                <div><span class="font-bold uppercase tracking-wider text-[10px] text-slate-500 mr-1.5">Live Calc:</span><span class="font-mono font-semibold text-ink-900">${s.liveCalc}</span></div>
+              </div>
+            </div>
+            <div class="md:col-span-3 md:text-right rounded-xl ${s.isSummary ? 'bg-white border-green-200' : 'bg-slate-50 border-slate-200'} border p-3.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${s.resultLabel}</div>
+              <div class="mt-1 font-display text-xl font-extrabold ${s.resultClass}">${s.resultVal}</div>
+              <div class="mt-1 text-xs font-medium text-slate-500">${s.resultExtra}</div>
+            </div>
+          </article>
+        `).join('');
+        }
+
+        function updateAll() {
+          try {
+            latestMetrics = computeMetrics();
+            renderSummary(latestMetrics);
+            renderCashflowChart(latestMetrics);
+            renderAuditTrail(latestMetrics);
+          } catch (err) {
+            console.error('ROI Calculation Error:', err);
+          }
+        }
+        /* Plan selection UI */
+        function stylePlanCards() {
+          Object.keys(el.planCards).forEach((k) => {
+            const card = el.planCards[k];
+            const active = k === state.plan;
+            card.classList.toggle('border-2', active);
+            card.classList.toggle('border-forge-500', active);
+            card.classList.toggle('bg-forge-50/40', active);
+            card.classList.toggle('border', !active);
+            card.classList.toggle('border-slate-200', !active);
+            card.classList.toggle('bg-slate-50/70', !active);
+          });
+          el.customDrawer.classList.toggle('hidden', state.plan !== 'custom');
+          el.customDrawer.classList.toggle('grid', state.plan === 'custom');
+        }
+        el.planRadios.forEach((radio) => {
+          radio.addEventListener('change', function() {
+            state.plan = this.value;
+            stylePlanCards();
+            updateAll();
+          });
+        });
+        el.customSetupInput.addEventListener('input', function() {
+          state.customSetup = Math.max(0, parseFloat(this.value) || 0);
+          updateAll();
+        });
+        el.customMonthlyInput.addEventListener('input', function() {
+          state.customMonthly = Math.max(0, parseFloat(this.value) || 0);
+          updateAll();
+        });
+
+        function setBilling(mode) {
+          state.billing = mode;
+          const stdOn = mode === 'standard';
+          el.billStandard.classList.toggle('bg-ink-900', stdOn);
+          el.billStandard.classList.toggle('text-white', stdOn);
+          el.billStandard.classList.toggle('shadow-sm', stdOn);
+          el.billStandard.classList.toggle('text-slate-600', !stdOn);
+          el.billAnnual.classList.toggle('bg-ink-900', !stdOn);
+          el.billAnnual.classList.toggle('text-white', !stdOn);
+          el.billAnnual.classList.toggle('shadow-sm', !stdOn);
+          el.billAnnual.classList.toggle('text-slate-600', stdOn);
+          updateAll();
+        }
+        el.billStandard.addEventListener('click', () => setBilling('standard'));
+        el.billAnnual.addEventListener('click', () => setBilling('annual'));
+        el.pairs.forEach((pair) => {
+          const numEl = $(pair.num);
+          const rangeEl = $(pair.range);
+          rangeEl.addEventListener('input', function() {
+            const val = pair.isFloat ? parseFloat(this.value) : parseInt(this.value, 10);
+            state[pair.key] = val;
+            numEl.value = pair.isFloat ? val.toFixed(2) : val;
+            updateAll();
+          });
+          numEl.addEventListener('input', function() {
+            const raw = pair.isFloat ? parseFloat(this.value) : parseInt(this.value, 10);
+            if (isNaN(raw)) return;
+            const clamped = clamp(raw, pair.min, pair.max);
+            state[pair.key] = clamped;
+            rangeEl.value = clamped;
+            updateAll();
+          });
+          numEl.addEventListener('blur', function() {
+            const raw = pair.isFloat ? parseFloat(this.value) : parseInt(this.value, 10);
+            const clamped = clamp(raw, pair.min, pair.max);
+            state[pair.key] = clamped;
+            numEl.value = pair.isFloat ? clamped.toFixed(2) : clamped;
+            rangeEl.value = clamped;
+            updateAll();
+          });
+        });
+        /* Toast, Reset, WhatsApp Copy, Print */
+        let toastTimer = null;
+
+        function showToast(msg) {
+          el.toast.textContent = msg;
+          el.toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2600);
+        }
+
+        function resetDefaults() {
+          Object.assign(state, DEFAULTS);
+          el.planRadios.forEach((r) => {
+            r.checked = (r.value === DEFAULTS.plan);
+          });
+          el.customSetupInput.value = DEFAULTS.customSetup;
+          el.customMonthlyInput.value = DEFAULTS.customMonthly;
+          stylePlanCards();
+          setBilling(DEFAULTS.billing);
+          el.pairs.forEach((pair) => {
+            const val = DEFAULTS[pair.key];
+            $(pair.num).value = pair.isFloat ? val.toFixed(2) : val;
+            $(pair.range).value = val;
+          });
+          updateAll();
+          showToast('Defaults restored.');
+        }
+
+        function copyWhatsAppSummary() {
+          if (!latestMetrics) return;
+          const m = latestMetrics;
+          const billingText = state.billing === 'annual' ? 'Annual Upfront (1 Month Free)' : 'Monthly / Quarterly';
+          const summaryText = [
+            '*SaudaOne — Steel Distributor ROI Summary*',
+            `Plan: ${m.planName} (${billingText})`,
+            `Investment: ${formatINR(m.setupFee)} setup + ${formatINR(m.baseMonthly)}/mo (+ GST)`,
+            '',
+            '*Monthly Value Breakdown:*',
+            `• Staff Time Saved (${state.staffCount} staff, ${state.minsSaved} min/day): ${formatINR(m.staffTimeSavings)}/mo`,
+            `• Absence Continuity (${state.absenceDays} days/mo): ${formatINR(m.absenceSavings)}/mo`,
+            `• Margin & Rate-Diff Leakage (${state.leakagePct.toFixed(2)}% on ₹${state.turnoverLakhs}L): ${formatINR(m.leakageSavings)}/mo`,
+            `• *Total Monthly Gross Benefit:* ${formatINR(m.monthlyGrossBenefit)}/mo`,
+            '',
+            '*Financial Impact:*',
+            `• Net Monthly Gain (after ERP): ${formatSignedINR(m.netMonthlyGain)}/mo`,
+            `• Setup Payback Period: ${m.paybackLabel}`,
+            `• Year 1 Net Profit: ${formatSignedINR(m.year1NetProfit)} (${m.year1ROI.toFixed(1)}% ROI)`,
+            `• 3-Year Cumulative Net Savings: ${formatSignedINR(m.threeYearNetSavings)} (${m.threeYearROI.toFixed(1)}% ROI)`,
+            '',
+            '_SaudaOne — From Excel to Excellence. Dedicated server, private database & connected steel trading workflows._'
+          ].join('\n');
+          try {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = summaryText;
+            tempArea.setAttribute('readonly', '');
+            tempArea.style.position = 'fixed';
+            tempArea.style.left = '-9999px';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast('Copied! Ready to paste into WhatsApp.');
+          } catch (err) {
+            showToast('Could not copy automatically.');
+          }
+        }
+        $('btnResetTop').addEventListener('click', resetDefaults);
+        $('btnResetBottom').addEventListener('click', resetDefaults);
+        $('btnCopyTop').addEventListener('click', copyWhatsAppSummary);
+        $('btnCopyBottom').addEventListener('click', copyWhatsAppSummary);
+        $('btnPrintTop').addEventListener('click', () => window.print());
+        $('btnPrintBottom').addEventListener('click', () => window.print());
+        /* Header scroll, mobile menu, and ERP login modal */
+        function initChrome() {
+          const header = $('site-header');
+          const progress = $('scroll-progress');
+          const topBtn = $('back-to-top');
+          const updateScroll = () => {
+            const y = window.scrollY;
+            const scrolled = y > 24;
+            header.classList.toggle('bg-ink-950/85', scrolled);
+            header.classList.toggle('backdrop-blur-xl', scrolled);
+            header.classList.toggle('border-white/10', scrolled);
+            header.classList.toggle('border-transparent', !scrolled);
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+            const show = y > 600;
+            topBtn.classList.toggle('opacity-0', !show);
+            topBtn.classList.toggle('pointer-events-none', !show);
+            topBtn.classList.toggle('translate-y-3', !show);
+          };
+          window.addEventListener('scroll', updateScroll, {
+            passive: true
+          });
+          updateScroll();
+          topBtn.addEventListener('click', () => window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          }));
+          const toggle = $('mobile-menu-toggle');
+          const menu = $('mobile-menu');
+          const setOpen = (open) => {
+            menu.classList.toggle('hidden', !open);
+            toggle.setAttribute('aria-expanded', String(open));
+            $('icon-menu-open').classList.toggle('hidden', open);
+            $('icon-menu-close').classList.toggle('hidden', !open);
+            header.classList.toggle('bg-ink-950', open);
+          };
+          toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+          menu.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => setOpen(false)));
+          const modal = $('site-modal');
+          const closeModal = () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+          };
+          $('modal-close-btn').addEventListener('click', closeModal);
+          $('modal-ok-btn').addEventListener('click', closeModal);
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+          });
+          document.querySelectorAll('[data-erp-login]').forEach((link) => {
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              const url = (SAUDAONE_CONFIG.erpLoginUrl || '').trim();
+              if (url && /^https?:\/\//i.test(url)) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+              } else {
+                $('modal-title').textContent = 'SaudaOne ERP Login';
+                $('modal-body').innerHTML = `
+                <p>The SaudaOne ERP login URL is controlled through a single configuration setting.</p>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs font-mono text-slate-700 break-all">
+                  SAUDAONE_CONFIG.erpLoginUrl = "https://your-erp-domain/login";
+                </div>
+                <p>Update <strong class="text-ink-900">SAUDAONE_CONFIG.erpLoginUrl</strong> to connect directly to your live ERP login page.</p>
+              `;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+              }
+            });
+          });
+          $('copyright-year').textContent = String(new Date().getFullYear());
+        }
+        initChrome();
+        stylePlanCards();
+        updateAll();
+      })();
+    </script>
+  </body>
+</html>
